@@ -2,8 +2,8 @@
   {
     "name": "yt-dlp",
     "target": "aarch64-pc-windows-msvc",
-    "sha256": "0066dbac3c124028e2dcae2a197fccee33cd91f456313d24f7af89fd54590e98",
-    "version": "2026.10.26"
+    "sha256": "9bb324203d02970b70dab6c9f6a48bd5ff185db7859d562cdacd1dc655ccb72a",
+    "version": "2026.11.23"
   },
   {
     "name": "deno",

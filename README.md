@@ -51,7 +51,7 @@ TubeCutter is the fastest way to save exactly the part of a YouTube video you ne
   <img src="docs/images/tubecutter-main.webp" alt="TubeCutter main window: paste a YouTube link, preview the video, choose a section, and add it to the download queue" width="420">
 </p>
 
-**Current release status:** the Windows x64 setup is published on the [v0.1.1 release](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). It is not code-signed, so Windows SmartScreen may warn on first run. The macOS Apple Silicon `.app` and `.dmg` are functional local evaluation builds. Signed-tool metadata/download tests and signature/image integrity checks pass. The user-approved library-validation exception applies only to yt-dlp; the main app retains validation and Deno runs with JIT disabled. See [signing details](docs/SIGNING_APPROVAL.md). The build is ad-hoc signed, not Developer ID signed or notarized.
+**Current release status:** Windows x64 and ARM64 setups and the macOS Apple Silicon installer are published in the [v0.1.1 release](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). The macOS installer now includes yt-dlp 2026.11.23. The Windows installers still include yt-dlp 2026.08.19 and have not been rebuilt with the update. Windows installers are not code-signed, so SmartScreen may warn on first run. The macOS app is ad-hoc signed, not Developer ID signed or notarized. The user-approved library-validation exception applies only to yt-dlp; the main app retains validation and Deno runs with JIT disabled. See [signing details](docs/SIGNING_APPROVAL.md).
 
 ## Download
 
