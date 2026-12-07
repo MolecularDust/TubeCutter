@@ -51,11 +51,11 @@ TubeCutter is the fastest way to save exactly the part of a YouTube video you ne
   <img src="docs/images/tubecutter-main.webp" alt="TubeCutter main window: paste a YouTube link, preview the video, choose a section, and add it to the download queue" width="420">
 </p>
 
-**Current release status:** the Windows x64 setup is published on the [v0.1.1 release](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). It is not code-signed, so Windows SmartScreen may warn on first run. The macOS Apple Silicon `.app` and `.dmg` are functional local evaluation builds. Signed-tool metadata/download tests and signature/image integrity checks pass. The user-approved library-validation exception applies only to yt-dlp; the main app retains validation and Deno runs with JIT disabled. See [signing details](docs/SIGNING_APPROVAL.md). The build is ad-hoc signed, not Developer ID signed or notarized.
+[**0.2.0**](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.2.0) — TubeCutter has migrated from Tauri to Electron for more stable cross-platform experience.
 
 ## Download
 
-- **Windows:** [Download the latest release](https://github.com/MolecularDust/TubeCutter/releases/latest). Choose a regular install or a portable copy.
+- **Windows:** [Download the latest release](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). Choose a regular install or a portable copy.
 - **macOS:** [Download the latest release](https://github.com/MolecularDust/TubeCutter/releases/latest).
 
 ## Set up YouTube access
@@ -90,51 +90,33 @@ The app's interface is available in English and 19 other languages: Arabic, Beng
 
 ## Development
 
-### Build for Windows (x64)
+### Electron desktop
 
-Install Rust with the MSVC toolchain, Microsoft C++ Build Tools with Desktop development with C++, and WebView2. See the [Tauri prerequisites](https://tauri.app/start/prerequisites/).
+TubeCutter now uses Electron with the existing Rust download engine. The macOS 0.2.0 installer uses Electron; the Windows downloads remain on 0.1.1. See [Electron build and session notes](docs/ELECTRON.md) for the architecture, checks, and platform limits.
 
-```powershell
-npm ci
-npm run install:tools:windows
-npm run package:windows
-npm run package:windows-installer
-```
-
-The setup file is written to `src-tauri/target/release/bundle/setup-choice`. See [working across computers](docs/CROSS_PLATFORM.md) for the Windows release notes.
-
-### Run
-
-For cloning on Windows or Mac, moving changes between computers, and the remaining Windows release work, see [working across computers](docs/CROSS_PLATFORM.md).
-
-Requires Node.js 22.12+ and Xcode Command Line Tools for development. This workspace has project-local Rust under `.tools`; no shell profile was changed.
+Use native Node 24, Rust, and Xcode Command Line Tools on macOS, or MSVC Build Tools on Windows. Project-local Rust under `.tools` is used when present.
 
 ```sh
 npm ci
+node node_modules/electron/install.js
+node scripts/install-tools.mjs
+npm run prepare:sidecars
 npm run desktop
 ```
 
-`npm run dev` opens only the frontend preview. Use the desktop command for native features.
-
-On a fresh checkout, install Rust using https://rustup.rs or install it locally with `CARGO_HOME="$PWD/.tools/cargo" RUSTUP_HOME="$PWD/.tools/rustup"` and `--no-modify-path`. The desktop script uses project-local Rust when present. Place trusted standalone yt-dlp, FFmpeg, FFprobe and Deno binaries in `.tools/bin`. Development also searches PATH and conventional Homebrew locations; packaged builds use only adjacent bundled executables.
-
-### macOS development app bundle
+The macOS tool installer currently supports Apple Silicon. On Windows, replace the two tool preparation commands with `npm run install:tools:windows`. Each architecture needs its own native tools and worker.
 
 ```sh
-npm run package:dev
+npm run build:electron
+npm run package:electron -- --dir
+npm run package:installer
 ```
 
-This produces a local development `.app` at `src-tauri/target/debug/bundle/macos/TubeCutter.app`. It uses the development signing posture, not the hardened distribution configuration. It is suitable for local evaluation, not public distribution.
+The `.app` is written to `dist-electron/mac-arm64/TubeCutter.app`; `package:installer` creates the illustrated macOS installer in `src-tauri/target/release/bundle/installer`. Windows packaging commands now build Electron NSIS in `dist-electron`. macOS builds are ad hoc signed, without notarization. Windows Electron and macOS Intel acceptance testing remain outstanding.
 
-### macOS release build
+The Electron profile is separate from Tauri: choose the destination again and repeat Google sign-in, Connect YouTube, and App's YouTube session selection. Existing Tauri settings and sessions remain in their original location.
 
-```sh
-npm run package
-```
-
-This prepares target-suffixed sidecars, rejects Homebrew-linked executables, builds the frontend/native app, applies the approved exception only to yt-dlp, re-seals the outer app without broadening other executables' entitlements, verifies the signed runtimes, and creates/checks the DMG. Artifacts are under `src-tauri/target/release/bundle`; final executable/image hashes are in `docs/release-artifacts.json`. End users do not need Node, Python, Rust, Deno, yt-dlp or FFmpeg installed separately. Production signing and notarization require your own Apple Developer identity; the local build is not notarized.
-
-Binaries are excluded from Git. The installed versions/hashes are recorded in `docs/tool-manifest.json`. See `scripts/install-tools.mjs` for reproducible downloads for this target and `docs/DEPENDENCIES.md` for source provenance and licensing obligations. Future x64 macOS, Windows and Linux builds need target-specific tool distributions, process control verification, and native CI; they are not verified here.
+`npm run dev` opens the frontend preview. `npm run desktop:tauri` and packaging commands ending in `:tauri` retain the old shell and installer workflows. The 0.1.1 artifacts retain the previous Tauri release.
 
 ### Speed
 

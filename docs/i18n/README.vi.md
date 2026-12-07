@@ -51,11 +51,11 @@ TubeCutter là cách nhanh nhất để lưu đúng phần video YouTube bạn c
   <img src="../images/tubecutter-main.webp" alt="Cửa sổ chính của TubeCutter: dán liên kết YouTube, xem trước video, chọn một đoạn và thêm vào hàng chờ tải xuống" width="420">
 </p>
 
-**Tình trạng bản phát hành hiện tại:** trình cài đặt Windows x64 được đăng trong [bản phát hành v0.1.1](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). Nó chưa được ký mã, nên Windows SmartScreen có thể cảnh báo ở lần chạy đầu tiên. Các tệp `.app` và `.dmg` macOS cho Apple Silicon là bản dựng đánh giá cục bộ hoạt động được. Các thử nghiệm siêu dữ liệu/tải xuống của công cụ đã ký và kiểm tra tính toàn vẹn chữ ký/ảnh đều đạt. Ngoại lệ xác thực thư viện do người dùng phê duyệt chỉ áp dụng cho yt-dlp; ứng dụng chính vẫn giữ xác thực và Deno chạy khi tắt JIT. Xem [chi tiết về chữ ký](../SIGNING_APPROVAL.md). Bản dựng được ký ad hoc, không ký bằng Developer ID và chưa được công chứng.
+[**0.2.0**](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.2.0) — TubeCutter đã chuyển từ Tauri sang Electron để mang lại trải nghiệm đa nền tảng ổn định hơn.
 
 ## Tải xuống
 
-- **Windows:** [Tải bản phát hành mới nhất](https://github.com/MolecularDust/TubeCutter/releases/latest). Chọn cài đặt thông thường hoặc bản di động.
+- **Windows:** [Tải bản phát hành mới nhất](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). Chọn cài đặt thông thường hoặc bản di động.
 - **macOS:** [Tải bản phát hành mới nhất](https://github.com/MolecularDust/TubeCutter/releases/latest).
 
 ## Thiết lập quyền truy cập YouTube

@@ -20,6 +20,7 @@ export type Settings = {
   browser: string;
   cookiesFile: string;
   appearance: string;
+  speedAverageSeconds: number;
 };
 export type Job = {
   id: string;

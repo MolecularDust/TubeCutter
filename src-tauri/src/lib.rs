@@ -4,6 +4,7 @@ mod model;
 mod platform;
 mod player;
 mod session;
+mod speed;
 use model::*;
 use std::{
     collections::HashMap,
@@ -12,7 +13,13 @@ use std::{
     process::Stdio,
     sync::{Arc, Mutex},
 };
-use tauri::{Emitter, Manager, State};
+mod runtime;
+use runtime as shell;
+use shell::{Emitter, Manager, State};
+#[cfg(all(feature = "electron-worker", not(feature = "tauri-shell")))]
+mod worker;
+#[cfg(all(feature = "electron-worker", not(feature = "tauri-shell")))]
+pub use worker::run as run_worker;
 struct Backend {
     settings: Mutex<Settings>,
     jobs: Arc<Mutex<HashMap<String, Job>>>,
@@ -21,7 +28,7 @@ struct Backend {
     analyzer: Arc<Mutex<Option<u32>>>,
     metadata: Arc<metadata::MetadataCache>,
 }
-fn settings_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
+fn settings_path(app: &shell::AppHandle) -> Result<PathBuf, String> {
     let p = app.path().app_config_dir().map_err(|e| e.to_string())?;
     std::fs::create_dir_all(&p).map_err(|e| e.to_string())?;
     Ok(p.join("settings.json"))
@@ -47,6 +54,9 @@ fn base(s: &Settings) -> Result<std::process::Command, String> {
         "--ignore-config",
         "--no-playlist",
         "--no-warnings",
+        "--no-plugin-dirs",
+        "--compat-options",
+        "prefer-legacy-http-handler",
         "--socket-timeout",
         "20",
         "--retries",
@@ -81,18 +91,23 @@ fn safe_error(text: &str) -> String {
         "Media operation failed. Check connectivity, video availability, and media tool versions. No automatic whole-video fallback was attempted.".into()
     }
 }
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
 fn get_settings(s: State<Backend>) -> Settings {
     s.settings.lock().unwrap().clone()
 }
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
 fn save_settings(
-    app: tauri::AppHandle,
+    app: shell::AppHandle,
     s: State<Backend>,
     settings: Settings,
 ) -> Result<(), String> {
     if !settings.destination.is_empty() && !PathBuf::from(&settings.destination).is_dir() {
         return Err("Choose an existing destination folder".into());
+    }
+    if !settings.speed_average_seconds.is_finite()
+        || !(0.5..=30.0).contains(&settings.speed_average_seconds)
+    {
+        return Err("Speed averaging must be between 0.5 and 30 seconds".into());
     }
     let path = settings_path(&app)?;
     std::fs::write(path, serde_json::to_vec_pretty(&settings).unwrap())
@@ -100,7 +115,8 @@ fn save_settings(
     *s.settings.lock().unwrap() = settings;
     Ok(())
 }
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
+#[cfg(feature = "tauri-shell")]
 async fn pick_folder() -> Option<String> {
     rfd::AsyncFileDialog::new()
         .set_title("Choose download destination")
@@ -108,7 +124,8 @@ async fn pick_folder() -> Option<String> {
         .await
         .map(|f| f.path().to_string_lossy().into_owned())
 }
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
+#[cfg(feature = "tauri-shell")]
 async fn pick_cookies() -> Option<String> {
     rfd::AsyncFileDialog::new()
         .set_title("Import Netscape cookies file")
@@ -121,7 +138,8 @@ async fn pick_cookies() -> Option<String> {
 /// typed on Google's pages; the app never sees them. The window has no Tauri IPC capability.
 /// Open Google sign-in in the default browser, where passkeys and security keys are supported.
 /// The app never receives the login; choose that browser under Download authentication afterwards.
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
+#[cfg(feature = "tauri-shell")]
 fn open_browser_sign_in() -> Result<(), String> {
     const SIGN_IN: &str =
         "https://accounts.google.com/ServiceLogin?service=youtube&continue=https%3A%2F%2Fwww.youtube.com%2F";
@@ -140,15 +158,18 @@ fn open_browser_sign_in() -> Result<(), String> {
     Ok(())
 }
 // Async on purpose: a synchronous command that creates a webview window can deadlock on Windows.
-#[tauri::command]
-async fn youtube_sign_in_window(app: tauri::AppHandle) -> Result<(), String> {
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
+#[cfg(feature = "tauri-shell")]
+async fn youtube_sign_in_window(app: shell::AppHandle) -> Result<(), String> {
     show_session_window(app, url::Url::parse("https://accounts.google.com/").unwrap())
 }
-#[tauri::command]
-async fn youtube_connect_window(app: tauri::AppHandle) -> Result<(), String> {
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
+#[cfg(feature = "tauri-shell")]
+async fn youtube_connect_window(app: shell::AppHandle) -> Result<(), String> {
     show_session_window(app, url::Url::parse("https://www.youtube.com/signin").unwrap())
 }
-fn show_session_window(app: tauri::AppHandle, url: url::Url) -> Result<(), String> {
+#[cfg(feature = "tauri-shell")]
+fn show_session_window(app: shell::AppHandle, url: url::Url) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("youtube-account") {
         window
             .navigate(url)
@@ -167,13 +188,13 @@ fn show_session_window(app: tauri::AppHandle, url: url::Url) -> Result<(), Strin
     }
     Ok(())
 }
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
 fn player_origin(s: State<Backend>) -> String {
     s.origin.clone()
 }
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
 async fn analyze(
-    app: tauri::AppHandle,
+    app: shell::AppHandle,
     url: String,
     s: State<'_, Backend>,
 ) -> Result<serde_json::Value, String> {
@@ -190,7 +211,7 @@ async fn analyze(
         *active = Some(0);
     }
     let process = analyzer.clone();
-    let result=tauri::async_runtime::spawn_blocking(move || ->Result<serde_json::Value,String> {
+    let result=shell::async_runtime::spawn_blocking(move || ->Result<serde_json::Value,String> {
         let mut command=base(&settings)?;
         command.args(["--dump-single-json","--skip-download","--",&normalized]).stdout(Stdio::piped()).stderr(Stdio::piped());
         let child=command.spawn().map_err(|_|"Cannot start yt-dlp")?;
@@ -208,7 +229,7 @@ async fn analyze(
     result?
 }
 fn update(
-    app: &tauri::AppHandle,
+    app: &shell::AppHandle,
     jobs: &Arc<Mutex<HashMap<String, Job>>>,
     id: &str,
     f: impl FnOnce(&mut Job),
@@ -226,7 +247,7 @@ fn update(
 }
 /// Run one queued job with a fresh cookie snapshot, reusing metadata from Analyze when available.
 fn run_job(
-    app: &tauri::AppHandle,
+    app: &shell::AppHandle,
     jobs: &Arc<Mutex<HashMap<String, Job>>>,
     id: &str,
     settings: Settings,
@@ -270,7 +291,7 @@ fn run_job(
 /// Returns true when it used saved metadata and the download failed in a way a fresh extraction
 /// might fix; the caller then runs it again without the saved metadata.
 fn download(
-    app: tauri::AppHandle,
+    app: shell::AppHandle,
     jobs: Arc<Mutex<HashMap<String, Job>>>,
     id: String,
     s: Settings,
@@ -393,8 +414,10 @@ fn download(
             }
             tail
         });
-        let mut rate_sample = std::time::Instant::now();
-        let mut rate_bytes = 0_u64;
+        let rate_start = std::time::Instant::now();
+        let mut rate = speed::SpeedMeter::default();
+        let backend = app.state::<Backend>();
+        let speed_window = || backend.settings.lock().unwrap().speed_average_seconds;
         for line in BufReader::new(child.stdout.take().unwrap())
             .lines()
             .map_while(Result::ok)
@@ -410,29 +433,29 @@ fn download(
                 }
             } else if let Some(bytes) = line.strip_prefix("total_size=") {
                 if let Ok(bytes) = bytes.parse::<u64>() {
-                    update(&app, &jobs, &id, |j| j.bytes = format_size(bytes));
-                    let elapsed = rate_sample.elapsed().as_secs_f64();
-                    if elapsed >= 0.5 {
-                        let speed = format_speed(bytes.saturating_sub(rate_bytes) as f64 / elapsed);
-                        update(&app, &jobs, &id, |j| j.speed = speed);
-                        rate_sample = std::time::Instant::now();
-                        rate_bytes = bytes;
-                    }
+                    let speed = rate.observe(rate_start.elapsed().as_secs_f64(), bytes, speed_window());
+                    update(&app, &jobs, &id, |j| {
+                        j.bytes = format_size(bytes);
+                        j.speed = speed.map(format_speed).unwrap_or_default();
+                    });
                 }
             } else if let Some(rest) = line.strip_prefix("PROGRESS|") {
                 let p: Vec<_> = rest.split('|').collect();
                 if p.len() == 4 {
+                    let bytes = p[2].trim().parse::<u64>().ok();
+                    let speed = bytes.and_then(|bytes|
+                        rate.observe(rate_start.elapsed().as_secs_f64(), bytes, speed_window())
+                    );
                     update(&app, &jobs, &id, |j| {
                         j.progress = p[0]
                             .trim()
                             .trim_end_matches('%')
                             .parse()
                             .unwrap_or(j.progress);
-                        if let Ok(speed) = p[1].trim().parse::<f64>() {
-                            j.speed = format_speed(speed);
-                        }
-                        if let Ok(bytes) = p[2].trim().parse::<u64>() {
+                        // Apply the same app-level window instead of yt-dlp's own estimate.
+                        if let Some(bytes) = bytes {
                             j.bytes = format_size(bytes);
+                            j.speed = speed.map(format_speed).unwrap_or_default();
                         }
                         j.eta = if p[3].trim() == "NA" {
                             String::new()
@@ -613,7 +636,7 @@ fn download(
 // Some HTTP delivery formats retain a positive PTS origin when stream-copied.
 // Normalize that origin locally without downloading or encoding any additional media.
 fn normalize_fast(
-    app: &tauri::AppHandle,
+    app: &shell::AppHandle,
     jobs: &Arc<Mutex<HashMap<String, Job>>>,
     id: &str,
     path: &str,
@@ -728,12 +751,15 @@ fn normalize_fast(
     Ok(())
 }
 
-#[tauri::command]
-async fn enqueue(app: tauri::AppHandle, s: State<'_, Backend>, request: Request) -> Result<String, String> {
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
+async fn enqueue(app: shell::AppHandle, s: State<'_, Backend>, request: Request) -> Result<String, String> {
     validate(&request)?;
     if !PathBuf::from(&request.destination).is_dir() {
         return Err("Choose an existing destination folder".into());
     }
+    let settings = s.settings.lock().unwrap().clone();
+    // Validate authentication before creating a visible queue row.
+    session::preflight(&app, &settings)?;
     let id = uuid::Uuid::new_v4().to_string();
     let job = Job {
         id: id.clone(),
@@ -756,15 +782,12 @@ async fn enqueue(app: tauri::AppHandle, s: State<'_, Backend>, request: Request)
     };
     s.jobs.lock().unwrap().insert(id.clone(), job.clone());
     let _ = app.emit("job", job);
-    let settings = s.settings.lock().unwrap().clone();
-    // The cookie snapshot is taken when the job starts, not while it waits in the queue.
-    session::preflight(&app, &settings)?;
     s.sender
         .send((id.clone(), settings))
         .map_err(|_| "Download worker is unavailable")?;
     Ok(id)
 }
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
 fn jobs(s: State<Backend>) -> Vec<Job> {
     s.jobs
         .lock()
@@ -774,9 +797,9 @@ fn jobs(s: State<Backend>) -> Vec<Job> {
         .cloned()
         .collect()
 }
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
 fn control(
-    app: tauri::AppHandle,
+    app: shell::AppHandle,
     s: State<Backend>,
     id: String,
     action: String,
@@ -806,12 +829,12 @@ fn control(
     }
     Ok(())
 }
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
 fn clear_completed(s: State<Backend>) -> Vec<String> {
     clear_finished(&mut s.jobs.lock().unwrap())
 }
-#[tauri::command]
-async fn retry(app: tauri::AppHandle, s: State<'_, Backend>, id: String) -> Result<String, String> {
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
+async fn retry(app: shell::AppHandle, s: State<'_, Backend>, id: String) -> Result<String, String> {
     let request = {
         let map = s.jobs.lock().unwrap();
         let j = map.get(&id).ok_or("Unknown download")?;
@@ -822,7 +845,8 @@ async fn retry(app: tauri::AppHandle, s: State<'_, Backend>, id: String) -> Resu
     };
     enqueue(app, s, request).await
 }
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
+#[cfg(feature = "tauri-shell")]
 fn reveal(s: State<Backend>, id: String) -> Result<(), String> {
     let map = s.jobs.lock().unwrap();
     let j = map.get(&id).ok_or("Unknown download")?;
@@ -849,8 +873,9 @@ fn reveal(s: State<Backend>, id: String) -> Result<(), String> {
     return Err("Reveal is not implemented for this platform".into());
     Ok(())
 }
-#[tauri::command]
-fn read_clipboard(app: tauri::AppHandle) -> Result<String, String> {
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
+#[cfg(feature = "tauri-shell")]
+fn read_clipboard(app: shell::AppHandle) -> Result<String, String> {
     use tauri_plugin_clipboard_manager::ClipboardExt;
     let text = app.clipboard().read_text().map_err(|_| {
         "Could not read the clipboard. Copy a video link and try again.".to_string()
@@ -860,6 +885,7 @@ fn read_clipboard(app: tauri::AppHandle) -> Result<String, String> {
     }
     Ok(text.trim().to_string())
 }
+#[cfg(feature = "tauri-shell")]
 pub fn run() {
     // On Windows ARM64 (seen on Snapdragon), scrolling and input stall for about two seconds
     // while the YouTube preview initializes its GPU compositing / DirectX surface.
@@ -952,6 +978,26 @@ pub fn run() {
     });
 }
 
+/// Strips session cookie values from yt-dlp's verbose output before it is written to the diagnostic log.
+fn redact(text: &str) -> String {
+    let mut out = String::new();
+    let mut rest = text;
+    while let Some(i) = rest.find("-cookies ") {
+        out.push_str(&rest[..i]);
+        out.push_str("-cookies <redacted> ");
+        let tail = &rest[i + 9..];
+        let end = [" -headers", " -ss ", " -t ", " -i ", " -c "]
+            .iter()
+            .filter_map(|m| tail.find(m))
+            .min()
+            .unwrap_or(tail.len());
+        rest = &tail[end + 1.min(tail.len() - end)..];
+    }
+    out.push_str(rest);
+    out
+}
+
+
 #[cfg(test)]
 mod error_tests {
     use super::*;
@@ -974,22 +1020,4 @@ mod error_tests {
     fn macos_private_paths_do_not_imply_private_videos() {
         assert!(!safe_error("/private/var/tmp: unexpected failure").contains("YouTube denied"));
     }
-}
-/// Strips session cookie values from yt-dlp's verbose output before it is written to the diagnostic log.
-fn redact(text: &str) -> String {
-    let mut out = String::new();
-    let mut rest = text;
-    while let Some(i) = rest.find("-cookies ") {
-        out.push_str(&rest[..i]);
-        out.push_str("-cookies <redacted> ");
-        let tail = &rest[i + 9..];
-        let end = [" -headers", " -ss ", " -t ", " -i ", " -c "]
-            .iter()
-            .filter_map(|m| tail.find(m))
-            .min()
-            .unwrap_or(tail.len());
-        rest = &tail[end + 1.min(tail.len() - end)..];
-    }
-    out.push_str(rest);
-    out
 }

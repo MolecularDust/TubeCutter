@@ -51,11 +51,11 @@ TubeCutter — самый быстрый способ сохранить име�
   <img src="../images/tubecutter-main.webp" alt="Главное окно TubeCutter: вставьте ссылку YouTube, посмотрите видео, выберите фрагмент и добавьте его в очередь загрузки" width="420">
 </p>
 
-**Текущее состояние релиза:** установщик для Windows x64 опубликован в [релизе v0.1.1](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). Он не подписан сертификатом кода, поэтому при первом запуске Windows SmartScreen может показать предупреждение. Файлы `.app` и `.dmg` для macOS на Apple Silicon — рабочие локальные оценочные сборки. Проверки метаданных и загрузки подписанных инструментов, а также проверки целостности подписей и образов проходят. Одобренное пользователем исключение из проверки библиотек относится только к yt-dlp; основное приложение сохраняет проверку, а Deno работает с отключённым JIT. См. [сведения о подписи](../SIGNING_APPROVAL.md). Сборка подписана ad hoc, без Developer ID и не нотаризована.
+[**0.2.0**](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.2.0) — TubeCutter перешёл с Tauri на Electron для более стабильной работы на разных платформах.
 
 ## Скачать
 
-- **Windows:** [Скачать последний релиз](https://github.com/MolecularDust/TubeCutter/releases/latest). Выберите обычную установку или портативную копию.
+- **Windows:** [Скачать последний релиз](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). Выберите обычную установку или портативную копию.
 - **macOS:** [Скачать последний релиз](https://github.com/MolecularDust/TubeCutter/releases/latest).
 
 ## Настройка доступа к YouTube

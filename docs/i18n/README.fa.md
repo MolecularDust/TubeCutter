@@ -51,11 +51,11 @@ TubeCutter سریع‌ترین راه برای ذخیره‌ی دقیقاً هم
   <img src="../images/tubecutter-main.webp" alt="پنجره‌ی اصلی TubeCutter: پیوند YouTube را بچسبانید، ویدیو را پیش‌نمایش کنید، بخشی را انتخاب کنید و به صف بارگیری بیفزایید" width="420">
 </p>
 
-**وضعیت فعلی انتشار:** نصب‌کننده‌ی Windows x64 در [نسخه‌ی v0.1.1](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1) منتشر شده است. امضای کد ندارد، بنابراین Windows SmartScreen ممکن است در اولین اجرا هشدار بدهد. فایل‌های `.app` و `.dmg` برای macOS روی Apple Silicon ساخت‌های ارزیابی محلیِ کارا هستند. آزمون‌های فراداده/بارگیری ابزارهای امضاشده و بررسی‌های یکپارچگی امضا و تصویر موفق‌اند. استثنای اعتبارسنجی کتابخانه که کاربر تأیید کرده فقط برای yt-dlp است؛ برنامه‌ی اصلی اعتبارسنجی را نگه می‌دارد و Deno با JIT غیرفعال اجرا می‌شود. [جزئیات امضا](../SIGNING_APPROVAL.md) را ببینید. این ساخت به‌صورت ad hoc امضا شده است، نه با Developer ID و نه notarize شده.
+[**0.2.0**](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.2.0) — TubeCutter برای تجربه‌ای پایدارتر در پلتفرم‌های مختلف از Tauri به Electron مهاجرت کرده است.
 
 ## بارگیری
 
-- **Windows:** [آخرین نسخه را بارگیری کنید](https://github.com/MolecularDust/TubeCutter/releases/latest). نصب معمولی یا نسخه‌ی قابل‌حمل را انتخاب کنید.
+- **Windows:** [آخرین نسخه را بارگیری کنید](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). نصب معمولی یا نسخه‌ی قابل‌حمل را انتخاب کنید.
 - **macOS:** [آخرین نسخه را بارگیری کنید](https://github.com/MolecularDust/TubeCutter/releases/latest).
 
 ## راه‌اندازی دسترسی به YouTube

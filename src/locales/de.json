@@ -9,7 +9,6 @@
   "canceled": "Abgebrochen",
   "Open the desktop application to analyze and download. Browser mode is a UI preview.": "Öffne die Desktop-App, um zu analysieren und herunterzuladen. Der Browsermodus ist nur eine Vorschau der Oberfläche.",
   "YouTube rejected the player identity (error 153). Try reopening the app; this WebView may not send the required Referer.": "YouTube hat die Player-Identität abgelehnt (Fehler 153). Starte die App neu; diese WebView sendet möglicherweise den erforderlichen Referer nicht.",
-  "The owner does not allow this video to be embedded. Downloads may still be available.": "Der Inhaber erlaubt das Einbetten dieses Videos nicht. Der Download kann trotzdem möglich sein.",
   "YouTube player error {0}. Check video availability and network access.": "YouTube-Player-Fehler {0}. Prüfe die Verfügbarkeit des Videos und die Netzwerkverbindung.",
   "Your videos. Your way.": "Deine Videos. Auf deine Art.",
   "Account & Settings": "Konto & Einstellungen",
@@ -131,5 +130,10 @@
   "Length must be positive and fit within the video.": "Die Länge muss positiv sein und ins Video passen.",
   "Length must be positive and fit within the video and padding.": "Die Länge muss positiv sein und ins Video samt Puffer passen.",
   "Show in Explorer": "Im Explorer anzeigen",
-  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "Wer einen Browser auswählt, erlaubt yt-dlp, dessen Cookies beim Analysieren oder Herunterladen zu lesen. Schließen Sie diesen Browser zuerst. Cookies werden nie ausgegeben oder in die App-Einstellungen kopiert."
+  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "Wer einen Browser auswählt, erlaubt yt-dlp, dessen Cookies beim Analysieren oder Herunterladen zu lesen. Schließen Sie diesen Browser zuerst. Cookies werden nie ausgegeben oder in die App-Einstellungen kopiert.",
+  "Play after seeking": "Nach dem Springen abspielen",
+  "Speed averaging (seconds)": "Geschwindigkeitsmittelung (Sekunden)",
+  "YouTube blocked this embedded preview (error {0}). Downloads may still be available.": "YouTube hat diese eingebettete Vorschau blockiert (Fehler {0}). Downloads sind möglicherweise weiterhin verfügbar.",
+  "Open video in app ↗": "Video in der App öffnen ↗",
+  "The preview uses the app’s YouTube session, even when downloads use browser cookies. After signing in here, click Analyze again.": "Die Vorschau verwendet die YouTube-Sitzung der App, auch wenn Downloads Browser-Cookies verwenden. Nach der Anmeldung hier erneut auf Analysieren klicken."
 }

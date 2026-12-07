@@ -1,9 +1,9 @@
 [
   {
     "name": "yt-dlp",
-    "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.10.26/yt-dlp_arm64.exe",
+    "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.06/yt-dlp_arm64.exe",
     "zip": false,
-    "sha256": "0066dbac3c124028e2dcae2a197fccee33cd91f456313d24f7af89fd54590e98"
+    "sha256": "c573b573e0a12d6889ab9c39a96377026cfb31b50503499f9793cca69c0f6c82"
   },
   {
     "name": "deno",

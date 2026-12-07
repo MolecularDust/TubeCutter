@@ -51,11 +51,11 @@ TubeCutter adalah cara tercepat untuk menyimpan tepat bagian video YouTube yang 
   <img src="../images/tubecutter-main.webp" alt="Jendela utama TubeCutter: tempel tautan YouTube, lihat pratinjau video, pilih satu bagian, dan tambahkan ke antrean unduhan" width="420">
 </p>
 
-**Status rilis saat ini:** penyetel Windows x64 sudah dipublikasikan di [rilis v0.1.1](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). Penyetel ini belum ditandatangani kodenya, jadi Windows SmartScreen mungkin memberi peringatan saat pertama dijalankan. `.app` dan `.dmg` macOS untuk Apple Silicon adalah build evaluasi lokal yang berfungsi. Uji metadata/unduhan alat bertanda tangan serta pemeriksaan integritas tanda tangan dan citra lulus. Pengecualian validasi pustaka yang disetujui pengguna hanya berlaku untuk yt-dlp; aplikasi utama tetap menjalankan validasi dan Deno berjalan tanpa JIT. Lihat [detail penandatanganan](../SIGNING_APPROVAL.md). Build ini ditandatangani ad hoc, bukan dengan Developer ID dan tidak dinotarisasi.
+[**0.2.0**](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.2.0) — TubeCutter telah beralih dari Tauri ke Electron untuk pengalaman lintas platform yang lebih stabil.
 
 ## Unduh
 
-- **Windows:** [Unduh rilis terbaru](https://github.com/MolecularDust/TubeCutter/releases/latest). Pilih instalasi biasa atau salinan portabel.
+- **Windows:** [Unduh rilis terbaru](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). Pilih instalasi biasa atau salinan portabel.
 - **macOS:** [Unduh rilis terbaru](https://github.com/MolecularDust/TubeCutter/releases/latest).
 
 ## Menyiapkan akses YouTube

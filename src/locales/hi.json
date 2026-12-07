@@ -9,7 +9,6 @@
   "canceled": "रद्द किया गया",
   "Open the desktop application to analyze and download. Browser mode is a UI preview.": "विश्लेषण और डाउनलोड के लिए डेस्कटॉप ऐप खोलें। ब्राउज़र मोड सिर्फ़ इंटरफ़ेस का पूर्वावलोकन है।",
   "YouTube rejected the player identity (error 153). Try reopening the app; this WebView may not send the required Referer.": "YouTube ने प्लेयर की पहचान अस्वीकार कर दी (त्रुटि 153)। ऐप को दोबारा खोलकर देखें; हो सकता है यह WebView ज़रूरी Referer न भेज रहा हो।",
-  "The owner does not allow this video to be embedded. Downloads may still be available.": "मालिक ने इस वीडियो को एम्बेड करने की अनुमति नहीं दी है। फिर भी डाउनलोड संभव हो सकता है।",
   "YouTube player error {0}. Check video availability and network access.": "YouTube प्लेयर त्रुटि {0}। वीडियो की उपलब्धता और नेटवर्क कनेक्शन जाँचें।",
   "Your videos. Your way.": "आपके वीडियो। आपके अंदाज़ में।",
   "Account & Settings": "खाता और सेटिंग",
@@ -131,5 +130,10 @@
   "Length must be positive and fit within the video.": "लंबाई धनात्मक होनी चाहिए और वीडियो के भीतर आनी चाहिए।",
   "Length must be positive and fit within the video and padding.": "लंबाई धनात्मक होनी चाहिए और वीडियो व पैडिंग के भीतर आनी चाहिए।",
   "Show in Explorer": "एक्सप्लोरर में दिखाएँ",
-  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "कोई ब्राउज़र चुनने पर विश्लेषण या डाउनलोड के समय yt-dlp उसकी कुकीज़ पढ़ सकता है। पहले वह ब्राउज़र बंद करें। कुकीज़ कभी प्रदर्शित नहीं होतीं और ऐप सेटिंग्स में कॉपी नहीं होतीं।"
+  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "कोई ब्राउज़र चुनने पर विश्लेषण या डाउनलोड के समय yt-dlp उसकी कुकीज़ पढ़ सकता है। पहले वह ब्राउज़र बंद करें। कुकीज़ कभी प्रदर्शित नहीं होतीं और ऐप सेटिंग्स में कॉपी नहीं होतीं।",
+  "Play after seeking": "समय बदलने के बाद चलाएँ",
+  "Speed averaging (seconds)": "गति का औसत (सेकंड)",
+  "YouTube blocked this embedded preview (error {0}). Downloads may still be available.": "YouTube ने यह एम्बेड किया गया पूर्वावलोकन रोक दिया है (त्रुटि {0})। डाउनलोड अभी भी उपलब्ध हो सकता है।",
+  "Open video in app ↗": "ऐप में वीडियो खोलें ↗",
+  "The preview uses the app’s YouTube session, even when downloads use browser cookies. After signing in here, click Analyze again.": "डाउनलोड में ब्राउज़र की कुकी इस्तेमाल होने पर भी पूर्वावलोकन ऐप के YouTube सत्र का उपयोग करता है। यहाँ साइन इन करने के बाद फिर से विश्लेषण करें।"
 }

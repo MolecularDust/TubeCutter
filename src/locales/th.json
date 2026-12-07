@@ -9,7 +9,6 @@
   "canceled": "ยกเลิกแล้ว",
   "Open the desktop application to analyze and download. Browser mode is a UI preview.": "เปิดแอปเดสก์ท็อปเพื่อวิเคราะห์และดาวน์โหลด โหมดเบราว์เซอร์เป็นเพียงตัวอย่างหน้าตาแอป",
   "YouTube rejected the player identity (error 153). Try reopening the app; this WebView may not send the required Referer.": "YouTube ปฏิเสธตัวตนของเครื่องเล่น (ข้อผิดพลาด 153) ลองเปิดแอปใหม่ WebView นี้อาจไม่ส่ง Referer ที่จำเป็น",
-  "The owner does not allow this video to be embedded. Downloads may still be available.": "เจ้าของไม่อนุญาตให้ฝังวิดีโอนี้ แต่อาจยังดาวน์โหลดได้",
   "YouTube player error {0}. Check video availability and network access.": "ข้อผิดพลาดของเครื่องเล่น YouTube {0} ตรวจสอบว่าวิดีโอพร้อมใช้งานและเครือข่ายเชื่อมต่ออยู่",
   "Your videos. Your way.": "วิดีโอของคุณ ในแบบของคุณ",
   "Account & Settings": "บัญชีและการตั้งค่า",
@@ -131,5 +130,10 @@
   "Length must be positive and fit within the video.": "ความยาวต้องเป็นค่าบวกและอยู่ในวิดีโอ",
   "Length must be positive and fit within the video and padding.": "ความยาวต้องเป็นค่าบวกและอยู่ในวิดีโอพร้อมส่วนเผื่อ",
   "Show in Explorer": "แสดงใน File Explorer",
-  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "การเลือกเบราว์เซอร์จะอนุญาตให้ yt-dlp อ่านคุกกี้ของเบราว์เซอร์นั้นเมื่อวิเคราะห์หรือดาวน์โหลด โปรดปิดเบราว์เซอร์นั้นก่อน คุกกี้จะไม่ถูกแสดงหรือคัดลอกไปยังการตั้งค่าแอป"
+  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "การเลือกเบราว์เซอร์จะอนุญาตให้ yt-dlp อ่านคุกกี้ของเบราว์เซอร์นั้นเมื่อวิเคราะห์หรือดาวน์โหลด โปรดปิดเบราว์เซอร์นั้นก่อน คุกกี้จะไม่ถูกแสดงหรือคัดลอกไปยังการตั้งค่าแอป",
+  "Play after seeking": "เล่นหลังเลื่อนไปยังตำแหน่งใหม่",
+  "Speed averaging (seconds)": "ช่วงเวลาเฉลี่ยความเร็ว (วินาที)",
+  "YouTube blocked this embedded preview (error {0}). Downloads may still be available.": "YouTube บล็อกตัวอย่างแบบฝังนี้ (ข้อผิดพลาด {0}) แต่อาจยังดาวน์โหลดได้",
+  "Open video in app ↗": "เปิดวิดีโอในแอป ↗",
+  "The preview uses the app’s YouTube session, even when downloads use browser cookies. After signing in here, click Analyze again.": "ตัวอย่างใช้เซสชัน YouTube ของแอป แม้ว่าการดาวน์โหลดจะใช้คุกกี้จากเบราว์เซอร์ก็ตาม หลังลงชื่อเข้าใช้ที่นี่ ให้คลิกวิเคราะห์อีกครั้ง"
 }

@@ -9,7 +9,6 @@
   "canceled": "Đã hủy",
   "Open the desktop application to analyze and download. Browser mode is a UI preview.": "Hãy mở ứng dụng máy tính để phân tích và tải xuống. Chế độ trình duyệt chỉ là bản xem trước giao diện.",
   "YouTube rejected the player identity (error 153). Try reopening the app; this WebView may not send the required Referer.": "YouTube đã từ chối danh tính của trình phát (lỗi 153). Hãy thử mở lại ứng dụng; WebView này có thể không gửi Referer cần thiết.",
-  "The owner does not allow this video to be embedded. Downloads may still be available.": "Chủ sở hữu không cho phép nhúng video này. Vẫn có thể tải xuống được.",
   "YouTube player error {0}. Check video availability and network access.": "Lỗi trình phát YouTube {0}. Hãy kiểm tra video có sẵn không và kết nối mạng.",
   "Your videos. Your way.": "Video của bạn. Theo cách của bạn.",
   "Account & Settings": "Tài khoản & Cài đặt",
@@ -131,5 +130,10 @@
   "Length must be positive and fit within the video.": "Độ dài phải dương và nằm trong video.",
   "Length must be positive and fit within the video and padding.": "Độ dài phải dương và nằm trong video cùng phần đệm.",
   "Show in Explorer": "Hiển thị trong File Explorer",
-  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "Chọn trình duyệt cho phép yt-dlp đọc cookie của trình duyệt đó khi phân tích hoặc tải xuống. Hãy đóng trình duyệt đó trước. Cookie không bao giờ được hiển thị hoặc sao chép vào cài đặt ứng dụng."
+  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "Chọn trình duyệt cho phép yt-dlp đọc cookie của trình duyệt đó khi phân tích hoặc tải xuống. Hãy đóng trình duyệt đó trước. Cookie không bao giờ được hiển thị hoặc sao chép vào cài đặt ứng dụng.",
+  "Play after seeking": "Phát sau khi tua",
+  "Speed averaging (seconds)": "Khoảng tính tốc độ trung bình (giây)",
+  "YouTube blocked this embedded preview (error {0}). Downloads may still be available.": "YouTube đã chặn bản xem trước nhúng này (lỗi {0}). Bạn vẫn có thể tải xuống.",
+  "Open video in app ↗": "Mở video trong ứng dụng ↗",
+  "The preview uses the app’s YouTube session, even when downloads use browser cookies. After signing in here, click Analyze again.": "Bản xem trước sử dụng phiên YouTube của ứng dụng, ngay cả khi tải xuống bằng cookie trình duyệt. Sau khi đăng nhập tại đây, hãy nhấn Phân tích lại."
 }

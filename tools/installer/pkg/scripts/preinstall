@@ -1,5 +1,13 @@
 #!/bin/sh
-# An older TubeCutter that is running is closed first, so the new one replaces it cleanly. Only the copy in
-# Applications is closed: a test build of the app runs from somewhere else and is left alone.
-/usr/bin/pkill -f "/Applications/TubeCutter.app/Contents/MacOS/" >/dev/null 2>&1
+# Refuse to overwrite any running copy; never interrupt downloads or kill another instance.
+/usr/bin/pgrep -f '/TubeCutter\.app/Contents/MacOS/' >/dev/null 2>&1
+status=$?
+if [ "$status" -eq 0 ]; then
+    echo "TubeCutter is running. Quit it before installing so downloads are not interrupted." >&2
+    exit 1
+fi
+if [ "$status" -ne 1 ]; then
+    echo "Could not check whether TubeCutter is running. Quit it before installing and try again." >&2
+    exit 1
+fi
 exit 0

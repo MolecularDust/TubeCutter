@@ -51,11 +51,11 @@ TubeCutter เป็นวิธีที่เร็วที่สุดใน
   <img src="../images/tubecutter-main.webp" alt="หน้าต่างหลักของ TubeCutter: วางลิงก์ YouTube ดูตัวอย่างวิดีโอ เลือกช่วง และเพิ่มลงคิวดาวน์โหลด" width="420">
 </p>
 
-**สถานะรุ่นปัจจุบัน:** ตัวติดตั้ง Windows x64 เผยแพร่ใน[รุ่น v0.1.1](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1) แล้ว ยังไม่ได้ลงนามโค้ด ดังนั้น Windows SmartScreen อาจแจ้งเตือนเมื่อเปิดครั้งแรก ไฟล์ `.app` และ `.dmg` ของ macOS สำหรับ Apple Silicon เป็นบิลด์ประเมินผลในเครื่องที่ใช้งานได้ การทดสอบเมทาดาทา/การดาวน์โหลดของเครื่องมือที่ลงนามแล้ว และการตรวจความสมบูรณ์ของลายเซ็นและอิมเมจผ่านทั้งหมด ข้อยกเว้นการตรวจสอบไลบรารีที่ผู้ใช้อนุมัติใช้กับ yt-dlp เท่านั้น แอปหลักยังคงการตรวจสอบไว้ และ Deno ทำงานโดยปิด JIT ดู[รายละเอียดการลงนาม](../SIGNING_APPROVAL.md) บิลด์นี้ลงนามแบบ ad hoc ไม่ได้ลงนามด้วย Developer ID และไม่ได้ผ่านการ notarize
+[**0.2.0**](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.2.0) — TubeCutter ย้ายจาก Tauri มาใช้ Electron เพื่อประสบการณ์ข้ามแพลตฟอร์มที่เสถียรยิ่งขึ้น
 
 ## ดาวน์โหลด
 
-- **Windows:** [ดาวน์โหลดรุ่นล่าสุด](https://github.com/MolecularDust/TubeCutter/releases/latest) เลือกการติดตั้งแบบปกติหรือสำเนาแบบพกพา
+- **Windows:** [ดาวน์โหลดรุ่นล่าสุด](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1) เลือกการติดตั้งแบบปกติหรือสำเนาแบบพกพา
 - **macOS:** [ดาวน์โหลดรุ่นล่าสุด](https://github.com/MolecularDust/TubeCutter/releases/latest)
 
 ## ตั้งค่าการเข้าถึง YouTube

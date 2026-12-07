@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
-import { invoke, isTauri } from "@tauri-apps/api/core";
-import { listen } from "@tauri-apps/api/event";
+import { invoke, listen, isDesktop } from "./desktop";
 import {
   normalizeUrl,
   timestamp,
@@ -41,6 +40,7 @@ const defaults: Settings = {
   browser: "",
   cookiesFile: "",
   appearance: "system",
+  speedAverageSeconds: 3,
 };
 function App() {
   const [settings, setSettings] = useState<Settings>(defaults),
@@ -57,6 +57,13 @@ function App() {
     [origin, setOrigin] = useState(""),
     [ready, setReady] = useState(false),
     [previewActive, setPreviewActive] = useState(false),
+    [playOnSeek, setPlayOnSeek] = useState(() => {
+      try {
+        return localStorage.getItem("tubecutter.play-on-seek") !== "false";
+      } catch {
+        return true;
+      }
+    }),
     [inValid, setInValid] = useState(true),
     [outValid, setOutValid] = useState(true),
     [lengthValid, setLengthValid] = useState(true),
@@ -106,7 +113,7 @@ function App() {
     }
   };
   useEffect(() => {
-    if (!isTauri()) {
+    if (!isDesktop()) {
       setError(
         t(
           "Open the desktop application to analyze and download. Browser mode is a UI preview.",
@@ -141,6 +148,13 @@ function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = settings.appearance;
   }, [settings.appearance]);
+  useEffect(() => {
+    try {
+      localStorage.setItem("tubecutter.play-on-seek", String(playOnSeek));
+    } catch {
+      // The control still works if browser storage is unavailable.
+    }
+  }, [playOnSeek]);
   useEffect(() => {
     const handler = (e: MessageEvent) => {
       if (
@@ -193,7 +207,8 @@ function App() {
               )
             : [101, 150].includes(value)
               ? t(
-                  "The owner does not allow this video to be embedded. Downloads may still be available.",
+                  "YouTube blocked this embedded preview (error {0}). Downloads may still be available.",
+                  value,
                 )
               : t(
                   "YouTube player error {0}. Check video availability and network access.",
@@ -316,7 +331,8 @@ function App() {
     if (previewing.current) stopPreview();
     seekTarget.current = { position, expires: performance.now() + 3000 };
     setTime(position);
-    send("seek", position);
+    send(playOnSeek ? "seek" : "seek-paused", position);
+    if (playOnSeek) send("play");
   };
   const moveTimelineControl = (
     clientX: number,
@@ -456,7 +472,22 @@ function App() {
               </div>
             )}
           </div>
-          {playerError && <div className="notice error">{playerError}</div>}
+          {playerError && (
+            <div className="notice error preview-error" role="alert">
+              <span>{playerError}</span>
+              {video && (
+                <button
+                  onClick={() =>
+                    act(() =>
+                      invoke("youtube_playback_window", { url: video.url }),
+                    )
+                  }
+                >
+                  {t("Open video in app ↗")}
+                </button>
+              )}
+            </div>
+          )}
           <div className="trim">
             <fieldset className="trim-details" disabled={!video || busy}>
               <div className="timeline-labels">
@@ -690,6 +721,14 @@ function App() {
                     }}
                   />
                 </div>
+                <label className="seek-playback-option">
+                  <input
+                    type="checkbox"
+                    checked={playOnSeek}
+                    onChange={(e) => setPlayOnSeek(e.target.checked)}
+                  />
+                  <span>{t("Play after seeking")}</span>
+                </label>
                 <button
                   className="preview-button"
                   disabled={!ready || (!previewActive && !selectionValid)}
@@ -1064,7 +1103,7 @@ function App() {
               </button>
             </div>
             <h3>{t("YouTube account")}</h3>
-            {isWindows ? (
+            {isWindows || settings.browser === "app" ? (
               <p>
                 {t(
                   "Sign in inside the app. Passkeys and security keys may fail there, so use your password and phone confirmation.",
@@ -1079,6 +1118,7 @@ function App() {
                 </p>
                 <div className="playback-test-actions">
                   <button
+                    data-sign-in="browser"
                     onClick={() => act(() => invoke("open_browser_sign_in"))}
                   >
                     {t("Sign in in my browser ↗")}
@@ -1093,16 +1133,23 @@ function App() {
             )}
             <div className="playback-test-actions">
               <button
+                data-sign-in="google"
                 onClick={() => act(() => invoke("youtube_sign_in_window"))}
               >
                 {t("1. Sign in to Google ↗")}
               </button>
               <button
+                data-sign-in="youtube"
                 onClick={() => act(() => invoke("youtube_connect_window"))}
               >
                 {t("2. Connect YouTube ↗")}
               </button>
             </div>
+            <p className="notice">
+              {t(
+                "The preview uses the app’s YouTube session, even when downloads use browser cookies. After signing in here, click Analyze again.",
+              )}
+            </p>
             <h3>{t("Download authentication")}</h3>
             <p>
               {t(
@@ -1111,6 +1158,7 @@ function App() {
             </p>
             <Field label={t("Authentication")}>
               <select
+                id="download-auth"
                 value={settings.browser || (settings.cookiesFile ? "file" : "")}
                 onChange={(e) =>
                   act(async () => {
@@ -1153,6 +1201,26 @@ function App() {
                     "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. macOS may request Keychain or cookie-store access. Cookies are never printed or copied into app settings.",
                   )}
             </p>
+            <Field label={t("Speed averaging (seconds)")}>
+              <select
+                id="speed-average"
+                value={settings.speedAverageSeconds}
+                onChange={(e) =>
+                  act(() =>
+                    save({
+                      ...settings,
+                      speedAverageSeconds: Number(e.target.value),
+                    }),
+                  )
+                }
+              >
+                {[0.5, 1, 2, 3, 5, 10, 30].map((seconds) => (
+                  <option key={seconds} value={seconds}>
+                    {seconds}
+                  </option>
+                ))}
+              </select>
+            </Field>
             <Field label={t("Appearance")}>
               <select
                 value={settings.appearance}

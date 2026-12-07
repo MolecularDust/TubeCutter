@@ -1,21 +1,38 @@
 [package]
 name = "tubecutter"
-version = "0.1.1"
+version = "0.2.0"
 edition = "2021"
 [lib]
 name = "video_downloader_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
+[features]
+default = ["tauri-shell"]
+tauri-shell = ["dep:tauri", "dep:tauri-build", "dep:rfd", "dep:tauri-plugin-clipboard-manager"]
+electron-worker = ["dep:tokio"]
+
+[[bin]]
+name = "tubecutter"
+path = "src/main.rs"
+required-features = ["tauri-shell"]
+
+[[bin]]
+name = "tubecutter-worker"
+path = "src/worker_main.rs"
+required-features = ["electron-worker"]
+
 [build-dependencies]
-tauri-build = { version = "2", features = [] }
+tauri-build = { version = "2", features = [], optional = true }
 [dependencies]
-tauri = { version = "2", features = [] }
+tauri = { version = "2", features = [], optional = true }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 url = "2"
 uuid = { version = "1", features = ["v4"] }
-rfd = "0.15"
+rfd = { version = "0.15", optional = true }
 libc = "0.2"
-tauri-plugin-clipboard-manager = "2"
+tauri-plugin-clipboard-manager = { version = "2", optional = true }
+cookie = "0.18"
+tokio = { version = "1", features = ["rt-multi-thread"], optional = true }
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.59", features = [

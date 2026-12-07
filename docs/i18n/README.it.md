@@ -51,11 +51,11 @@ TubeCutter è il modo più veloce per salvare esattamente la parte di un video Y
   <img src="../images/tubecutter-main.webp" alt="Finestra principale di TubeCutter: incolla un link YouTube, guarda l’anteprima del video, scegli una sezione e aggiungila alla coda di download" width="420">
 </p>
 
-**Stato attuale della release:** il programma di installazione per Windows x64 è pubblicato nella [release v0.1.1](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). Non è firmato con certificato di codice, quindi Windows SmartScreen può mostrare un avviso al primo avvio. I file `.app` e `.dmg` di macOS per Apple Silicon sono build locali di valutazione funzionanti. I test sui metadati e sul download degli strumenti firmati e i controlli di integrità di firme e immagini sono superati. L’eccezione alla convalida delle librerie approvata dall’utente riguarda solo yt-dlp; l’app principale mantiene la convalida e Deno gira con JIT disattivato. Vedi i [dettagli sulla firma](../SIGNING_APPROVAL.md). La build è firmata ad hoc, non con Developer ID né notarizzata.
+[**0.2.0**](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.2.0) — TubeCutter è passato da Tauri a Electron per un’esperienza multipiattaforma più stabile.
 
 ## Download
 
-- **Windows:** [Scarica l’ultima versione](https://github.com/MolecularDust/TubeCutter/releases/latest). Scegli un’installazione normale o una copia portatile.
+- **Windows:** [Scarica l’ultima versione](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). Scegli un’installazione normale o una copia portatile.
 - **macOS:** [Scarica l’ultima versione](https://github.com/MolecularDust/TubeCutter/releases/latest).
 
 ## Configurare l’accesso a YouTube

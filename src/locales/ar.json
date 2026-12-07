@@ -9,7 +9,6 @@
   "canceled": "أُلغي",
   "Open the desktop application to analyze and download. Browser mode is a UI preview.": "افتح تطبيق سطح المكتب للتحليل والتنزيل. وضع المتصفح هو معاينة للواجهة فقط.",
   "YouTube rejected the player identity (error 153). Try reopening the app; this WebView may not send the required Referer.": "رفض YouTube هوية المشغّل (الخطأ 153). جرّب إعادة فتح التطبيق؛ فقد لا يرسل WebView هذا الترويسة Referer المطلوبة.",
-  "The owner does not allow this video to be embedded. Downloads may still be available.": "لا يسمح المالك بتضمين هذا الفيديو. ومع ذلك قد يظل التنزيل متاحًا.",
   "YouTube player error {0}. Check video availability and network access.": "خطأ في مشغّل YouTube رقم {0}. تحقّق من توفر الفيديو ومن الاتصال بالشبكة.",
   "Your videos. Your way.": "فيديوهاتك. بطريقتك.",
   "Account & Settings": "الحساب والإعدادات",
@@ -131,5 +130,10 @@
   "Length must be positive and fit within the video.": "يجب أن تكون المدة موجبة وتقع ضمن الفيديو.",
   "Length must be positive and fit within the video and padding.": "يجب أن تكون المدة موجبة وتقع ضمن الفيديو والهامش.",
   "Show in Explorer": "إظهار في مستكشف الملفات",
-  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "اختيار متصفح يمنح yt-dlp الإذن بقراءة ملفات تعريف الارتباط الخاصة به عند التحليل أو التنزيل. أغلق هذا المتصفح أولاً. لا تُعرض ملفات تعريف الارتباط ولا تُنسخ إلى إعدادات التطبيق أبداً."
+  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "اختيار متصفح يمنح yt-dlp الإذن بقراءة ملفات تعريف الارتباط الخاصة به عند التحليل أو التنزيل. أغلق هذا المتصفح أولاً. لا تُعرض ملفات تعريف الارتباط ولا تُنسخ إلى إعدادات التطبيق أبداً.",
+  "Play after seeking": "تشغيل بعد الانتقال",
+  "Speed averaging (seconds)": "متوسط السرعة (بالثواني)",
+  "YouTube blocked this embedded preview (error {0}). Downloads may still be available.": "حظر YouTube هذه المعاينة المضمّنة (الخطأ {0}). قد يظل التنزيل متاحًا.",
+  "Open video in app ↗": "فتح الفيديو داخل التطبيق ↗",
+  "The preview uses the app’s YouTube session, even when downloads use browser cookies. After signing in here, click Analyze again.": "تستخدم المعاينة جلسة YouTube الخاصة بالتطبيق، حتى عند استخدام ملفات تعريف ارتباط المتصفح للتنزيل. بعد تسجيل الدخول هنا، اضغط على تحليل مجددًا."
 }

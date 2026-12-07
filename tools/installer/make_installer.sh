@@ -3,7 +3,7 @@
 #
 #     tools/installer/make_installer.sh [path/to/TubeCutter.app]
 #
-# Output: src-tauri/target/release/bundle/installer/TubeCutter-Installer.dmg
+# Output: src-tauri/target/release/bundle/installer/TubeCutter_<version>_macOS_<architecture>_Installer.dmg
 #
 # The app is signed ad hoc and not notarized (that takes a paid Apple Developer ID), so macOS blocks an app that was
 # downloaded. An app put in place by Installer is not marked "downloaded from the internet", so the way round is an
@@ -12,16 +12,26 @@
 # that opens the Privacy & Security page of System Settings, where "Open Anyway" is.
 #
 # The window's picture comes from tools/installer/render_dmg_background.swift and its text from
-# tools/installer/pkg/text/en.json (the d_* keys; the installer's own pages come from the same file). Laying out
-# the window goes through Finder, so the first run asks to let Terminal (or whatever runs this) control Finder, and a
-# Finder window opens for a few seconds.
+# tools/installer/pkg/text/en.json (the d_* keys; the installer's own pages come from the same file). The window layout and Settings alias are generated directly, including on CI, without Finder automation.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
-APP="${1:-src-tauri/target/release/bundle/macos/TubeCutter.app}"
+case "$(uname -m)" in
+  arm64|aarch64) ELECTRON_DIR=mac-arm64 ;;
+  x86_64) ELECTRON_DIR=mac ;;
+  *) echo "Unsupported Mac architecture" >&2; exit 1 ;;
+esac
+APP="${1:-dist-electron/$ELECTRON_DIR/TubeCutter.app}"
 [ -d "$APP" ] || { echo "No app at $APP. Build it first (npm run package)." >&2; exit 1; }
 codesign --verify --deep --strict "$APP" || { echo "The app's signature is not valid." >&2; exit 1; }
 VERSION="$(python3 -c 'import json; print(json.load(open("package.json"))["version"])')"
+EXECUTABLE="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP/Contents/Info.plist")"
+MIN_MACOS="$(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$APP/Contents/Info.plist" 2>/dev/null || echo 11.0)"
+case "$(/usr/bin/lipo -archs "$APP/Contents/MacOS/$EXECUTABLE")" in
+  arm64) ARCH=arm64; HOST_ARCH=arm64; CPU_LABEL="Apple silicon" ;;
+  x86_64) ARCH=x64; HOST_ARCH=x86_64; CPU_LABEL="Intel" ;;
+  *) echo "Expected a native Apple silicon or Intel app payload" >&2; exit 1 ;;
+esac
 HERE=tools/installer
 OUT=src-tauri/target/release/bundle/installer
 VOLUME="Install TubeCutter"
@@ -61,85 +71,37 @@ pkgbuild --root "$WORK/root" --component-plist "$WORK/components.plist" --instal
          --identifier local.mike.TubeCutter --version "$VERSION" --ownership recommended \
          --scripts "$HERE/pkg/scripts" "$WORK/TubeCutter-component.pkg" >/dev/null
 mkdir "$WORK/resources"
-python3 "$HERE/pkg/make_pages.py" "$WORK/resources"
-sed "s/@VERSION@/$VERSION/" "$HERE/pkg/distribution.xml" > "$WORK/distribution.xml"
+python3 "$HERE/pkg/make_pages.py" "$WORK/resources" "$MIN_MACOS" "$CPU_LABEL"
+sed -e "s/@VERSION@/$VERSION/" -e "s/@HOST_ARCH@/$HOST_ARCH/" -e "s/@MIN_MACOS@/$MIN_MACOS/" "$HERE/pkg/distribution.xml" > "$WORK/distribution.xml"
 productbuild --distribution "$WORK/distribution.xml" --resources "$WORK/resources" \
              --package-path "$WORK" "$WORK/TubeCutter.pkg" >/dev/null
 
-# --- The disk image around it ----------------------------------------------------------------------------------------
-swiftc -O "$HERE/render_dmg_background.swift" -o "$WORK/render_bg" 2>/dev/null
-swiftc -O "$HERE/render_dmg_icons.swift" -o "$WORK/render_icons" 2>/dev/null
+# --- The guided disk image (headless, so CI ships the same installer as local builds) ---
+PYTHON=.tools/installer-python/bin/python
+if [ ! -x "$PYTHON" ]; then python3 -m venv .tools/installer-python; fi
+"$PYTHON" -m pip install --disable-pip-version-check -r "$HERE/requirements.txt"
+
+swiftc -O "$HERE/render_dmg_background.swift" -o "$WORK/render_bg"
+swiftc -O "$HERE/render_dmg_icons.swift" -o "$WORK/render_icons"
+swiftc -O "$HERE/create_settings_alias.swift" -o "$WORK/create_alias"
 ICON_SIZE=112
-# The installer gets the classic brown box with the yellow cube, which people know from other installers.
 BOX=/System/Library/CoreServices/Installer.app/Contents/Resources/package.icns
 JSON="$HERE/pkg/text/en.json"
-text() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))[sys.argv[2]])' "$1" "$2"; }
-TILE="$(text "$JSON" d_tile)"
-
-# The window picture, sharp on Retina screens: one TIFF holding the 1x and 2x images. Its layout says where the two
-# icons go and how tall the window is.
+TILE="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["d_tile"])' "$JSON")"
 mkdir -p "$WORK/stage/.background"
 "$WORK/render_bg" "$WORK/bg.png" 1 "$JSON" "$WORK/layout.sh" 0
 "$WORK/render_bg" "$WORK/bg@2x.png" 2 "$JSON" "$WORK/layout.sh" 0
 tiffutil -cathidpicheck "$WORK/bg.png" "$WORK/bg@2x.png" -out "$WORK/stage/.background/steps.tiff" 2>/dev/null
-# shellcheck disable=SC1091
 . "$WORK/layout.sh"
 cp "$WORK/TubeCutter.pkg" "$WORK/stage/$PKG"
-
-# A writable image first, so Finder can save the window's look (its .DS_Store) on it; compressed afterwards. Room for
-# the package and some slack.
-SIZE_MB=$(( $(du -m "$WORK/stage/$PKG" | cut -f1) + 40 ))
-hdiutil create -volname "$VOLUME" -srcfolder "$WORK/stage" -fs HFS+ -format UDRW -size "${SIZE_MB}m" "$WORK/rw.dmg" >/dev/null
-MOUNT="$(hdiutil attach "$WORK/rw.dmg" -readwrite -noverify -noautoopen | awk -F'\t' '/\/Volumes\// {print $NF}')"
-
-# The blue tile: a shortcut to the Privacy & Security page of System Settings (where Open Anyway is). It leads to a file
-# macOS ships with, not to anything downloaded, so it opens without a block. A Finder alias rather than a symbolic
-# link, so it can carry its own picture (render_dmg_icons.swift).
-osascript - "$MOUNT" "$SHORTCUT" >/dev/null <<'OSA'
-on run argv
-    tell application "Finder" to make new alias file at (POSIX file (item 1 of argv) as alias) ¬
-        to (POSIX file "/System/Library/PreferencePanes/Security.prefPane" as alias) with properties {name:(item 2 of argv)}
-end run
-OSA
-"$WORK/render_icons" "$MOUNT/$SHORTCUT" "$ICON_SIZE" "$TILE"
-if [ -f "$BOX" ]; then "$WORK/render_icons" "$MOUNT/$PKG" --from "$BOX"; fi
-
-# The window is 660 points wide and H tall inside, like the picture (the title bar adds 28); icon positions are their
-# centres, from the top left.
-osascript - "$VOLUME" "$PKG" "$SHORTCUT" "$ICON_SIZE" "$((80 + H + 28))" "$PKG_X" "$PKG_Y" "$TILE_X" "$TILE_Y" <<'OSA'
-on run argv
-    tell application "Finder"
-        tell disk (item 1 of argv)
-            open
-            set current view of container window to icon view
-            set toolbar visible of container window to false
-            set statusbar visible of container window to false
-            set bounds of container window to {200, 80, 860, (item 5 of argv) as integer}
-            set opts to the icon view options of container window
-            set arrangement of opts to not arranged
-            set icon size of opts to (item 4 of argv) as integer
-            set text size of opts to 13
-            set background picture of opts to file ".background:steps.tiff"
-            set position of item (item 2 of argv) of container window to {(item 6 of argv) as integer, (item 7 of argv) as integer}
-            set position of item (item 3 of argv) of container window to {(item 8 of argv) as integer, (item 9 of argv) as integer}
-            update without registering applications
-            delay 1
-            close
-        end tell
-    end tell
-end run
-OSA
-
-# Finder writes .DS_Store a moment after the window closes.
-for _ in 1 2 3 4 5 6 7 8 9 10; do [ -f "$MOUNT/.DS_Store" ] && break; sleep 0.5; done
-[ -f "$MOUNT/.DS_Store" ] || { echo "Finder didn't save the window layout." >&2; exit 1; }
-rm -rf "$MOUNT/.fseventsd"
-sync
-hdiutil detach "$MOUNT" -quiet
-MOUNT=""
+"$WORK/create_alias" "$WORK/stage/$SHORTCUT"
+"$WORK/render_icons" "$WORK/stage/$SHORTCUT" "$ICON_SIZE" "$TILE"
+"$WORK/render_icons" "$WORK/stage/$PKG" --from "$BOX"
 
 mkdir -p "$OUT"
-DMG="$OUT/TubeCutter-Installer.dmg"
+DMG="$OUT/$(node scripts/release-names.mjs darwin "$ARCH" "$VERSION")"
 rm -f "$DMG"
-hdiutil convert "$WORK/rw.dmg" -format UDZO -imagekey zlib-level=9 -o "$DMG" >/dev/null 2>&1
+"$PYTHON" "$HERE/build_dmg.py" "$DMG" "$VOLUME" "$WORK/stage/$PKG" "$WORK/stage/$SHORTCUT" \
+  "$WORK/stage/.background/steps.tiff" "$H" "$PKG_X" "$PKG_Y" "$TILE_X" "$TILE_Y"
+hdiutil verify "$DMG" >/dev/null
 echo "Ready to share: $(pwd)/$DMG ($(du -h "$DMG" | cut -f1))"

@@ -5,7 +5,7 @@
  "w_h": "Ano ang susunod",
  "w_li1": "I-click ang <b>Magpatuloy</b> sa mga susunod na screen, pagkatapos ang <b>I-install</b>. Isang beses hihingin ng Mac mo ang password mo.",
  "w_li2": "Kusang magbubukas ang TubeCutter kapag tapos na.",
- "w_muted": "Kailangan ng macOS 11 (Big Sur) o mas bago sa Mac na may Apple silicon.",
+ "w_muted": "Kailangan ng macOS @MIN_MACOS@ o mas bago sa Mac na may Apple silicon.",
  "r_title": "Bago ka mag-download",
  "r_p": "May mga video na bubukas lang sa naka-sign in na manonood. Puwedeng gamitin ng TubeCutter ang sarili nitong YouTube sign-in o manghiram mula sa browser mo. Walang ipinapadala kahit saan maliban sa YouTube.",
  "r_b_h": "Paggamit ng sariling sign-in ng app",

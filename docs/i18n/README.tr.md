@@ -51,11 +51,11 @@ TubeCutter, bir YouTube videosunun ihtiyacınız olan bölümünü tam olarak ka
   <img src="../images/tubecutter-main.webp" alt="TubeCutter ana penceresi: bir YouTube bağlantısı yapıştırın, videoyu önizleyin, bir bölüm seçin ve indirme sırasına ekleyin" width="420">
 </p>
 
-**Mevcut sürüm durumu:** Windows x64 kurulumu [v0.1.1 sürümünde](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1) yayımlanmıştır. Kod imzalı değildir, bu yüzden Windows SmartScreen ilk çalıştırmada uyarı verebilir. Apple Silicon için macOS `.app` ve `.dmg` dosyaları çalışan yerel değerlendirme derlemeleridir. İmzalı araçların meta veri/indirme testleri ile imza ve görüntü bütünlüğü denetimleri geçmektedir. Kullanıcı onaylı kitaplık doğrulama istisnası yalnızca yt-dlp için geçerlidir; ana uygulama doğrulamayı korur ve Deno, JIT kapalı çalışır. Bkz. [imza ayrıntıları](../SIGNING_APPROVAL.md). Derleme geçici (ad hoc) olarak imzalanmıştır; Developer ID ile imzalı veya noter onaylı değildir.
+[**0.2.0**](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.2.0) — TubeCutter, daha kararlı bir platformlar arası deneyim için Tauri’den Electron’a taşındı.
 
 ## İndirme
 
-- **Windows:** [En son sürümü indirin](https://github.com/MolecularDust/TubeCutter/releases/latest). Normal kurulum veya taşınabilir kopya seçin.
+- **Windows:** [En son sürümü indirin](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). Normal kurulum veya taşınabilir kopya seçin.
 - **macOS:** [En son sürümü indirin](https://github.com/MolecularDust/TubeCutter/releases/latest).
 
 ## YouTube erişimini ayarlama

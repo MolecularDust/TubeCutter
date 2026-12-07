@@ -9,7 +9,6 @@
   "canceled": "キャンセル済み",
   "Open the desktop application to analyze and download. Browser mode is a UI preview.": "分析とダウンロードにはデスクトップアプリを開いてください。ブラウザモードはUIのプレビューです。",
   "YouTube rejected the player identity (error 153). Try reopening the app; this WebView may not send the required Referer.": "YouTubeがプレーヤーのIDを拒否しました（エラー153）。アプリを開き直してください。このWebViewは必要なRefererを送信していない可能性があります。",
-  "The owner does not allow this video to be embedded. Downloads may still be available.": "所有者がこの動画の埋め込みを許可していません。ダウンロードは可能な場合があります。",
   "YouTube player error {0}. Check video availability and network access.": "YouTubeプレーヤーのエラー {0}。動画の利用可否とネットワークを確認してください。",
   "Your videos. Your way.": "あなたの動画を、あなたの流儀で。",
   "Account & Settings": "アカウントと設定",
@@ -131,5 +130,10 @@
   "Length must be positive and fit within the video.": "長さは正の値で、動画の範囲内にしてください。",
   "Length must be positive and fit within the video and padding.": "長さは正の値で、動画と余白の範囲内にしてください。",
   "Show in Explorer": "エクスプローラーで表示",
-  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "ブラウザを選ぶと、解析やダウンロード時に yt-dlp がそのブラウザの Cookie を読み取ります。先にそのブラウザを閉じてください。Cookie が表示されたりアプリの設定にコピーされたりすることはありません。"
+  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "ブラウザを選ぶと、解析やダウンロード時に yt-dlp がそのブラウザの Cookie を読み取ります。先にそのブラウザを閉じてください。Cookie が表示されたりアプリの設定にコピーされたりすることはありません。",
+  "Play after seeking": "シーク後に再生",
+  "Speed averaging (seconds)": "速度の平均期間（秒）",
+  "YouTube blocked this embedded preview (error {0}). Downloads may still be available.": "YouTube がこの埋め込みプレビューをブロックしました（エラー {0}）。ダウンロードは可能な場合があります。",
+  "Open video in app ↗": "アプリ内で動画を開く ↗",
+  "The preview uses the app’s YouTube session, even when downloads use browser cookies. After signing in here, click Analyze again.": "ダウンロードでブラウザの Cookie を使用していても、プレビューではアプリの YouTube セッションを使用します。ここでログインした後、もう一度解析してください。"
 }

@@ -9,7 +9,6 @@
   "canceled": "Dibatalkan",
   "Open the desktop application to analyze and download. Browser mode is a UI preview.": "Buka aplikasi desktop untuk menganalisis dan mengunduh. Mode browser hanya pratinjau antarmuka.",
   "YouTube rejected the player identity (error 153). Try reopening the app; this WebView may not send the required Referer.": "YouTube menolak identitas pemutar (kesalahan 153). Coba buka ulang aplikasi; WebView ini mungkin tidak mengirim Referer yang diperlukan.",
-  "The owner does not allow this video to be embedded. Downloads may still be available.": "Pemilik tidak mengizinkan video ini disematkan. Unduhan mungkin masih tersedia.",
   "YouTube player error {0}. Check video availability and network access.": "Kesalahan pemutar YouTube {0}. Periksa ketersediaan video dan akses jaringan.",
   "Your videos. Your way.": "Video Anda. Cara Anda.",
   "Account & Settings": "Akun & Pengaturan",
@@ -131,5 +130,10 @@
   "Length must be positive and fit within the video.": "Durasi harus positif dan muat dalam video.",
   "Length must be positive and fit within the video and padding.": "Durasi harus positif dan muat dalam video dan bantalan.",
   "Show in Explorer": "Tampilkan di Explorer",
-  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "Memilih browser memberi izin yt-dlp membaca cookie-nya saat menganalisis atau mengunduh. Tutup browser itu terlebih dahulu. Cookie tidak pernah ditampilkan atau disalin ke pengaturan aplikasi."
+  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "Memilih browser memberi izin yt-dlp membaca cookie-nya saat menganalisis atau mengunduh. Tutup browser itu terlebih dahulu. Cookie tidak pernah ditampilkan atau disalin ke pengaturan aplikasi.",
+  "Play after seeking": "Putar setelah berpindah posisi",
+  "Speed averaging (seconds)": "Rata-rata kecepatan (detik)",
+  "YouTube blocked this embedded preview (error {0}). Downloads may still be available.": "YouTube memblokir pratinjau tersemat ini (kesalahan {0}). Unduhan mungkin masih tersedia.",
+  "Open video in app ↗": "Buka video di aplikasi ↗",
+  "The preview uses the app’s YouTube session, even when downloads use browser cookies. After signing in here, click Analyze again.": "Pratinjau menggunakan sesi YouTube aplikasi, meskipun unduhan menggunakan cookie browser. Setelah masuk di sini, klik Analisis lagi."
 }

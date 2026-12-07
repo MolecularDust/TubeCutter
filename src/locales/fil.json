@@ -9,7 +9,6 @@
   "canceled": "Nakansela",
   "Open the desktop application to analyze and download. Browser mode is a UI preview.": "Buksan ang desktop app para mag-analyze at mag-download. Preview lang ng interface ang browser mode.",
   "YouTube rejected the player identity (error 153). Try reopening the app; this WebView may not send the required Referer.": "Tinanggihan ng YouTube ang identity ng player (error 153). Subukang buksan muli ang app; maaaring hindi ipinapadala ng WebView na ito ang kinakailangang Referer.",
-  "The owner does not allow this video to be embedded. Downloads may still be available.": "Hindi pinapayagan ng may-ari na i-embed ang video na ito. Posible pa ring ma-download ito.",
   "YouTube player error {0}. Check video availability and network access.": "Error {0} ng YouTube player. Tingnan kung available ang video at kung may network.",
   "Your videos. Your way.": "Ang mga video mo. Sa paraang gusto mo.",
   "Account & Settings": "Account at Mga Setting",
@@ -131,5 +130,10 @@
   "Length must be positive and fit within the video.": "Dapat positibo ang haba at magkasya sa video.",
   "Length must be positive and fit within the video and padding.": "Dapat positibo ang haba at magkasya sa video at padding.",
   "Show in Explorer": "Ipakita sa Explorer",
-  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "Ang pagpili ng browser ay nagbibigay-daan sa yt-dlp na basahin ang cookies nito kapag nag-a-analyze o nagda-download. Isara muna ang browser na iyon. Hindi kailanman ipinapakita o kinokopya sa mga setting ng app ang cookies."
+  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "Ang pagpili ng browser ay nagbibigay-daan sa yt-dlp na basahin ang cookies nito kapag nag-a-analyze o nagda-download. Isara muna ang browser na iyon. Hindi kailanman ipinapakita o kinokopya sa mga setting ng app ang cookies.",
+  "Play after seeking": "I-play pagkatapos lumipat",
+  "Speed averaging (seconds)": "Pag-average ng bilis (segundo)",
+  "YouTube blocked this embedded preview (error {0}). Downloads may still be available.": "Hinarang ng YouTube ang naka-embed na preview na ito (error {0}). Maaaring available pa rin ang mga download.",
+  "Open video in app ↗": "Buksan ang video sa app ↗",
+  "The preview uses the app’s YouTube session, even when downloads use browser cookies. After signing in here, click Analyze again.": "Ginagamit ng preview ang YouTube session ng app kahit browser cookies ang gamit sa mga download. Pagkatapos mag-sign in dito, i-click muli ang Analyze."
 }
