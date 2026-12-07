@@ -1,14 +1,15 @@
 {
-  "target": "aarch64-apple-darwin",
-  "signing": "ad-hoc hardened runtime",
-  "libraryValidationException": "yt-dlp only; user-approved",
-  "deno": "JIT disabled",
+  "engine": "electron",
+  "version": "0.2.0",
+  "architecture": "arm64",
+  "signing": "ad-hoc; Electron without hardened runtime; media workers hardened",
   "files": {
-    "tubecutter": "1868290103f71373a8b5a9f8f529d067e4f52318d116cb02fe5c18265f2193ef",
-    "yt-dlp": "9c6c028db76a284c0854ad7ae8f882f8f2e1b3ac1fb297cab688f8f789d6e9e6",
+    "electron": "b1d526ce5b8e7c6c8c5c992af99e8dbdad8d6fff6f46e1bb986101103d7ff3e4",
+    "worker": "16fe5176ce77e8b6e59e6b46c66d6fffb407a266bef9da04b0dfda32782a363c",
+    "yt-dlp": "149b98d4d732f277b3e8172aaf8a3ab556595e172fe767a3d9ca18cf54b3a415",
     "ffmpeg": "5915431eb00756dfd11fb0fe15706f849785506d81fa82de834db9b514031ec1",
     "ffprobe": "94442dd0762cfb158db96471d2a43c138dcbe63db3bb669812c8b741ab053bc3",
     "deno": "f96d2c43c99c721b8c927faa6e6a6fe86949281ac53e258669c96f74817cefa4",
-    "TubeCutter_0.1.1_aarch64.dmg": "5122a44d3cbad5ef017df8e315b28d2567429f113708eef71d8ab02b907fc190"
+    "TubeCutter_0.2.0_macOS_Apple-Silicon_Installer.dmg": "bd744b36751dca607c6e5faa60a9ae8e020f9f03f282612a65cee3988da18578"
   }
 }
