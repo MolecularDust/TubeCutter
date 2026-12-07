@@ -35,7 +35,7 @@ Commit or stash local edits before pulling. If Git reports that branches have di
 
 ## Windows build (x64 and ARM64)
 
-Install Rust with the MSVC toolchain, Microsoft C++ Build Tools with Desktop development with C++, and WebView2. Follow the official prerequisites: https://tauri.app/start/prerequisites/.
+Install native Node.js 24, Rust with the native MSVC toolchain, and Microsoft C++ Build Tools with Desktop development with C++. The Electron app does not need WebView2. Use ARM64 Node and Rust on Windows ARM64; an x64 Node process would select x64 media tools.
 
 ```powershell
 npm ci
@@ -45,7 +45,17 @@ npm run desktop
 
 `install:tools:windows` downloads the pinned yt-dlp, Deno, FFmpeg, and FFprobe builds listed in `docs/tool-downloads-windows.json` (x64) or `docs/tool-downloads-windows-arm64.json` (ARM64), verifies each against its SHA256, and stages them in `.tools/bin` and `src-tauri/binaries`. Its results are recorded in `docs/tool-manifest-windows.json` or `docs/tool-manifest-windows-arm64.json`.
 
-`npm run package:windows` produces the target-architecture NSIS setup executable. `npm run package:windows-installer` builds the setup choice installer (`TubeCutter-Setup_0.1.1_Windows_<arch>.exe`). Installers are not code-signed. Windows SmartScreen may warn on first run until signing is decided.
+`npm run package:windows` and `npm run package:windows-installer` produce the native Electron NSIS setup executable (`dist-electron/TubeCutter_<version>_Windows_<arch>_Setup.exe`). They provide a normal installation; the legacy portable-mode selector remains in the `:tauri` commands. Installers are not code-signed. Windows SmartScreen may warn on first run until signing is decided.
+
+## Automated Windows builds
+
+The [Windows installers workflow](https://github.com/MolecularDust/TubeCutter/actions/workflows/windows.yml) builds x64 on `windows-2025` and ARM64 on `windows-11-arm`. It runs for pull requests to main, pushes to main, version tags, and manually through **Actions → Windows installers → Run workflow**.
+
+Each job prepares checksum-verified media tools, tests the frontend and native Rust worker (including Windows process control), builds the installer, and checks the architecture of the packaged app, worker, media tools, and Visual C++ runtime DLLs. It exercises bundled H.264/AAC encoding and probing, worker IPC, app startup, the synthetic account flow, and settings persistence using disposable profiles. It does not sign in to a real account or depend on live YouTube availability.
+
+Successful jobs retain their setup executable, SHA256 checksum, and build manifest as separate **TubeCutter-Windows-x64** and **TubeCutter-Windows-arm64** artifacts for 30 days. Download them from the workflow run's **Artifacts** section. Builds do not publish or replace GitHub Release assets automatically. Test installation, real account sign-in, preview, downloads, and trimming on Windows before publishing a Windows release.
+
+Use the [Windows testing handoff](WINDOWS_HANDOFF.md) as a ready-to-paste message for the chat on the Windows test machine.
 
 Windows pause, resume, and cancel act on the whole process tree, because the yt-dlp executable starts a child process. Process control has a unit test on Windows. The complete download, cut, and cancel flow in the installed app still needs manual testing, including preview, clipboard, folder selection, cancellation cleanup, and queue clearing.
 
