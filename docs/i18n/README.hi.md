@@ -51,11 +51,11 @@ TubeCutter किसी YouTube वीडियो का ठीक वही �
   <img src="../images/tubecutter-main.webp" alt="TubeCutter की मुख्य विंडो: YouTube लिंक पेस्ट करें, वीडियो का पूर्वावलोकन देखें, एक हिस्सा चुनें और उसे डाउनलोड कतार में जोड़ें" width="420">
 </p>
 
-**मौजूदा रिलीज़ की स्थिति:** Windows x64 सेटअप [v0.1.1 रिलीज़](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1) में प्रकाशित है। यह कोड-साइन्ड नहीं है, इसलिए पहली बार चलाने पर Windows SmartScreen चेतावनी दे सकता है। Apple Silicon के लिए macOS की `.app` और `.dmg` काम करने वाली स्थानीय मूल्यांकन बिल्ड हैं। साइन किए गए टूल के मेटाडेटा/डाउनलोड परीक्षण और हस्ताक्षर तथा इमेज की अखंडता की जाँचें पास होती हैं। उपयोगकर्ता द्वारा स्वीकृत लाइब्रेरी-सत्यापन छूट सिर्फ़ yt-dlp पर लागू होती है; मुख्य ऐप सत्यापन बनाए रखता है और Deno बिना JIT के चलता है। [साइनिंग का विवरण](../SIGNING_APPROVAL.md) देखें। यह बिल्ड ad hoc साइन्ड है, Developer ID से साइन्ड या नोटराइज़्ड नहीं।
+[**0.2.0**](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.2.0) — अलग-अलग प्लेटफ़ॉर्म पर अधिक स्थिर अनुभव के लिए TubeCutter Tauri से Electron पर चला गया है।
 
 ## डाउनलोड
 
-- **Windows:** [नवीनतम रिलीज़ डाउनलोड करें](https://github.com/MolecularDust/TubeCutter/releases/latest)। सामान्य इंस्टॉल या पोर्टेबल कॉपी चुनें।
+- **Windows:** [नवीनतम रिलीज़ डाउनलोड करें](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1)। सामान्य इंस्टॉल या पोर्टेबल कॉपी चुनें।
 - **macOS:** [नवीनतम रिलीज़ डाउनलोड करें](https://github.com/MolecularDust/TubeCutter/releases/latest)।
 
 ## YouTube एक्सेस सेट करें

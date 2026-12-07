@@ -9,7 +9,6 @@
   "canceled": "لغو شد",
   "Open the desktop application to analyze and download. Browser mode is a UI preview.": "برای تحلیل و بارگیری، برنامه‌ی رومیزی را باز کنید. حالت مرورگر فقط پیش‌نمایش رابط است.",
   "YouTube rejected the player identity (error 153). Try reopening the app; this WebView may not send the required Referer.": "یوتیوب هویت پخش‌کننده را رد کرد (خطای ۱۵۳). برنامه را دوباره باز کنید؛ ممکن است این WebView سرآیند Referer لازم را نفرستد.",
-  "The owner does not allow this video to be embedded. Downloads may still be available.": "مالک اجازه‌ی جاسازی این ویدیو را نمی‌دهد. با این حال ممکن است بارگیری همچنان ممکن باشد.",
   "YouTube player error {0}. Check video availability and network access.": "خطای {0} پخش‌کننده‌ی یوتیوب. در دسترس بودن ویدیو و اتصال شبکه را بررسی کنید.",
   "Your videos. Your way.": "ویدیوهای شما. به روش شما.",
   "Account & Settings": "حساب و تنظیمات",
@@ -131,5 +130,10 @@
   "Length must be positive and fit within the video.": "مدت باید مثبت باشد و در ویدیو جا شود.",
   "Length must be positive and fit within the video and padding.": "مدت باید مثبت باشد و در ویدیو و حاشیه جا شود.",
   "Show in Explorer": "نمایش در File Explorer",
-  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "انتخاب مرورگر به yt-dlp اجازه می‌دهد هنگام تحلیل یا دانلود کوکی‌های آن را بخواند. ابتدا آن مرورگر را ببندید. کوکی‌ها هرگز چاپ یا در تنظیمات برنامه کپی نمی‌شوند."
+  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "انتخاب مرورگر به yt-dlp اجازه می‌دهد هنگام تحلیل یا دانلود کوکی‌های آن را بخواند. ابتدا آن مرورگر را ببندید. کوکی‌ها هرگز چاپ یا در تنظیمات برنامه کپی نمی‌شوند.",
+  "Play after seeking": "پخش پس از جابه‌جایی",
+  "Speed averaging (seconds)": "میانگین‌گیری سرعت (ثانیه)",
+  "YouTube blocked this embedded preview (error {0}). Downloads may still be available.": "YouTube این پیش‌نمایش تعبیه‌شده را مسدود کرد (خطای {0}). ممکن است دانلود همچنان ممکن باشد.",
+  "Open video in app ↗": "باز کردن ویدیو در برنامه ↗",
+  "The preview uses the app’s YouTube session, even when downloads use browser cookies. After signing in here, click Analyze again.": "پیش‌نمایش از نشست YouTube برنامه استفاده می‌کند، حتی اگر دانلودها از کوکی‌های مرورگر استفاده کنند. پس از ورود در اینجا، دوباره روی تحلیل کلیک کنید."
 }

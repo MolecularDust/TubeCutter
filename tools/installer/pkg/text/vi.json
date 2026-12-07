@@ -5,7 +5,7 @@
  "w_h": "Điều gì xảy ra tiếp theo",
  "w_li1": "Nhấp <b>Tiếp tục</b> qua các màn hình tiếp theo, rồi <b>Cài đặt</b>. Máy Mac sẽ hỏi mật khẩu của bạn một lần.",
  "w_li2": "TubeCutter tự mở khi xong.",
- "w_muted": "Cần macOS 11 (Big Sur) trở lên trên máy Mac dùng chip Apple.",
+ "w_muted": "Cần macOS @MIN_MACOS@ trở lên trên máy Mac dùng chip Apple.",
  "r_title": "Trước khi tải xuống",
  "r_p": "Một số video chỉ mở được khi đã đăng nhập. TubeCutter có thể dùng phiên đăng nhập YouTube riêng hoặc mượn từ trình duyệt của bạn. Không có gì được gửi đi đâu ngoài YouTube.",
  "r_b_h": "Dùng phiên đăng nhập riêng của ứng dụng",

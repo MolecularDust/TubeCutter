@@ -5,7 +5,7 @@
  "w_h": "Sırada ne var",
  "w_li1": "Sonraki ekranlarda <b>Devam</b>’a, ardından <b>Yükle</b>’ye tıklayın. Mac’iniz parolanızı bir kez sorar.",
  "w_li2": "TubeCutter işlem bitince kendiliğinden açılır.",
- "w_muted": "Apple silikonlu bir Mac’te macOS 11 (Big Sur) veya daha yenisi gerekir.",
+ "w_muted": "Apple silikonlu bir Mac’te macOS @MIN_MACOS@ veya daha yenisi gerekir.",
  "r_title": "İndirmeden önce",
  "r_p": "Bazı videolar yalnızca oturum açmış bir izleyici için açılır. TubeCutter kendi YouTube oturumunu kullanabilir veya tarayıcınızdan birini ödünç alabilir. YouTube dışında hiçbir yere bir şey gönderilmez.",
  "r_b_h": "Uygulamanın kendi oturumunu kullanma",

@@ -1,6 +1,6 @@
 # Working across Mac and Windows
 
-The private source repository is https://github.com/MolecularDust/TubeCutter. Sign into GitHub as an account with access before cloning. GitHub Desktop is a convenient option on both computers.
+The source repository is https://github.com/MolecularDust/TubeCutter. Sign into GitHub as an account with access before cloning. GitHub Desktop is a convenient option on both computers.
 
 ## First checkout
 
@@ -55,3 +55,7 @@ Windows pause, resume, and cancel act on the whole process tree, because the yt-
 - Windows signing, the Windows release checklist, and licensing notes for the Windows media-tool builds are not yet done.
 
 The macOS build remains the release target with the complete signing and license record.
+
+## Electron 0.2.0
+
+The macOS 0.2.0 installer uses Electron. Build it with `npm run package:installer`; its app and installer are staged separately from active preview builds. Electron source supports native Windows packaging, but Windows acceptance testing is pending. The published Windows 0.1.1 setups remain available in their existing release. Legacy packaging commands end in `:tauri`.

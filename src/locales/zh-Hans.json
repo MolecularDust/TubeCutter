@@ -9,7 +9,6 @@
   "canceled": "已取消",
   "Open the desktop application to analyze and download. Browser mode is a UI preview.": "请打开桌面应用来分析和下载。浏览器模式仅供界面预览。",
   "YouTube rejected the player identity (error 153). Try reopening the app; this WebView may not send the required Referer.": "YouTube 拒绝了播放器身份（错误 153）。请尝试重新打开应用；此 WebView 可能没有发送所需的 Referer。",
-  "The owner does not allow this video to be embedded. Downloads may still be available.": "所有者不允许嵌入此视频，但仍可能可以下载。",
   "YouTube player error {0}. Check video availability and network access.": "YouTube 播放器错误 {0}。请检查视频是否可用以及网络连接。",
   "Your videos. Your way.": "你的视频，你做主。",
   "Account & Settings": "账户与设置",
@@ -131,5 +130,10 @@
   "Length must be positive and fit within the video.": "时长必须为正数，并在视频范围内。",
   "Length must be positive and fit within the video and padding.": "时长必须为正数，并在视频和余量范围内。",
   "Show in Explorer": "在资源管理器中显示",
-  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "选择浏览器后，yt-dlp 在分析或下载时即可读取该浏览器的 Cookie。请先关闭该浏览器。Cookie 不会被打印，也不会复制到应用设置中。"
+  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "选择浏览器后，yt-dlp 在分析或下载时即可读取该浏览器的 Cookie。请先关闭该浏览器。Cookie 不会被打印，也不会复制到应用设置中。",
+  "Play after seeking": "跳转后播放",
+  "Speed averaging (seconds)": "速度平均时间（秒）",
+  "YouTube blocked this embedded preview (error {0}). Downloads may still be available.": "YouTube 阻止了此嵌入式预览（错误 {0}）。下载可能仍然可用。",
+  "Open video in app ↗": "在应用中打开视频 ↗",
+  "The preview uses the app’s YouTube session, even when downloads use browser cookies. After signing in here, click Analyze again.": "即使下载使用浏览器 Cookie，预览仍使用应用的 YouTube 会话。在此登录后，请再次点击分析。"
 }

@@ -3,6 +3,13 @@ use std::{path::PathBuf, process::Command};
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 pub fn binary(name: &str) -> Result<PathBuf, String> {
     let file = format!("{name}{}", std::env::consts::EXE_SUFFIX);
+    if let Some(root) = std::env::var_os("TUBECUTTER_MEDIA_ROOT") {
+        let root = PathBuf::from(root);
+        let path = if cfg!(target_os = "macos") && name == "yt-dlp" {
+            root.join("yt-dlp/yt-dlp_macos")
+        } else { root.join("bin").join(&file) };
+        return path.is_file().then_some(path).ok_or_else(|| format!("Bundled {name} is missing"));
+    }
     let exe = std::env::current_exe().map_err(|_| "Cannot locate application")?;
     if name == "yt-dlp" {
         // Unpacked build: starts in ~0.2 s instead of unpacking itself on every launch.
@@ -100,12 +107,11 @@ pub fn command(name: &str) -> Result<Command, String> {
     }
     let exe = std::env::current_exe().map_err(|_| "Cannot locate application")?;
     // macOS bundles resources under Contents/Resources; Windows installs them beside the executable.
-    let bundled_ca = [
+    let media_ca = std::env::var_os("TUBECUTTER_MEDIA_ROOT").map(|p| PathBuf::from(p).join("cacert.pem"));
+    let bundled_ca = media_ca.into_iter().chain([
         exe.parent().unwrap().join("../Resources/resources/cacert.pem"),
         exe.parent().unwrap().join("resources/cacert.pem"),
-    ]
-    .into_iter()
-    .find(|p| p.is_file());
+    ]).find(|p| p.is_file());
     let ca = if let Some(bundled_ca) = bundled_ca {
         bundled_ca
     } else if cfg!(debug_assertions) {

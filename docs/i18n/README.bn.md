@@ -51,11 +51,11 @@ TubeCutter হলো YouTube ভিডিওর ঠিক যে অংশটু
   <img src="../images/tubecutter-main.webp" alt="TubeCutter-এর প্রধান উইন্ডো: YouTube লিংক পেস্ট করুন, ভিডিওর প্রিভিউ দেখুন, একটি অংশ বেছে নিন এবং ডাউনলোড সারিতে যোগ করুন" width="420">
 </p>
 
-**বর্তমান রিলিজের অবস্থা:** Windows x64 সেটআপ [v0.1.1 রিলিজে](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1) প্রকাশিত। এটি কোড-সাইন করা নয়, তাই প্রথমবার চালালে Windows SmartScreen সতর্ক করতে পারে। Apple Silicon-এর জন্য macOS-এর `.app` ও `.dmg` কার্যকর স্থানীয় মূল্যায়ন বিল্ড। সাইন করা টুলের মেটাডেটা/ডাউনলোড পরীক্ষা এবং স্বাক্ষর ও ইমেজের অখণ্ডতা যাচাই উত্তীর্ণ হয়। ব্যবহারকারী-অনুমোদিত লাইব্রেরি-যাচাই ব্যতিক্রম শুধু yt-dlp-এর জন্য; মূল অ্যাপ যাচাই বজায় রাখে এবং Deno JIT বন্ধ রেখে চলে। [সাইনিংয়ের বিবরণ](../SIGNING_APPROVAL.md) দেখুন। বিল্ডটি ad hoc সাইন করা, Developer ID দিয়ে সাইন করা বা নোটারাইজ করা নয়।
+[**0.2.0**](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.2.0) — বিভিন্ন প্ল্যাটফর্মে আরও স্থিতিশীল অভিজ্ঞতার জন্য TubeCutter Tauri থেকে Electron-এ স্থানান্তরিত হয়েছে।
 
 ## ডাউনলোড
 
-- **Windows:** [সর্বশেষ রিলিজ ডাউনলোড করুন](https://github.com/MolecularDust/TubeCutter/releases/latest)। সাধারণ ইনস্টল বা পোর্টেবল কপি বেছে নিন।
+- **Windows:** [সর্বশেষ রিলিজ ডাউনলোড করুন](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1)। সাধারণ ইনস্টল বা পোর্টেবল কপি বেছে নিন।
 - **macOS:** [সর্বশেষ রিলিজ ডাউনলোড করুন](https://github.com/MolecularDust/TubeCutter/releases/latest)।
 
 ## YouTube অ্যাক্সেস সেট করা

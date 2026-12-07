@@ -1,13 +1,15 @@
 # Architecture and dependencies
 
-React 19 and TypeScript render the interface. Tauri 2 owns the WKWebView, Rust command bridge, application lifecycle and bundle. Vite builds static frontend assets. No Electron, remote app UI, shell plugin, or general-purpose command-execution API is exposed.
+React 19 and TypeScript render the interface. Electron 45.6.1 owns Chromium, a sandboxed preload bridge, native dialogs, and the application lifecycle. A headless Rust worker retains metadata, downloads, trimming and queue control over private stdio pipes. Vite builds static frontend assets. Tauri 2 remains an optional fallback shell. No general-purpose command-execution API is exposed to the renderer. See [Electron migration notes](ELECTRON.md) for build and profile details.
 
 `src/domain.ts` contains URL and timestamp rules. `src/main.tsx` coordinates the real player, editor and queue. `src-tauri/src/model.rs` validates native requests independently. `platform.rs` resolves executable paths and handles process groups. `player.rs` serves the static IFrame API host on an ephemeral IPv4 loopback port. `lib.rs` implements metadata, settings, native dialogs and background download workers.
 
 ## Tools and licensing
 
 - React / React DOM: MIT, https://github.com/facebook/react
-- Tauri: MIT OR Apache-2.0, https://github.com/tauri-apps/tauri
+- Electron: MIT, https://github.com/electron/electron
+- electron-builder: MIT, https://github.com/electron-userland/electron-builder
+- Tauri (fallback shell): MIT OR Apache-2.0, https://github.com/tauri-apps/tauri
 - rfd native dialogs: MIT, https://github.com/PolyMeilex/rfd
 - yt-dlp standalone macOS executable: upstream release, includes Python; executable distribution contains additional dependencies and follows upstream bundled licensing (GPLv3+). https://github.com/yt-dlp/yt-dlp/blob/master/THIRD_PARTY_LICENSES.txt
 - FFmpeg / FFprobe: static ARM64 release from https://ffmpeg.martin-riedl.de/ ; build enables GPL and version3, including x264/x265 and other libraries. Treat these builds as GPLv3+. Corresponding sources/build recipe must accompany public redistribution under applicable licenses. https://github.com/FFmpeg/FFmpeg and https://github.com/markus-perl/ffmpeg-build-script
@@ -20,7 +22,7 @@ React 19 and TypeScript render the interface. Tauri 2 owns the WKWebView, Rust c
 
 The player uses the official IFrame API inside an HTTP page at `http://127.0.0.1:<random>/player`. That page sets `strict-origin-when-cross-origin` and supplies its real origin to YouTube. This avoids relying on the custom Tauri URL as a Referer. Parent/child messages require the expected iframe window, exact local origin and per-video random token. Native IPC is available only to the main application window, not the local player page.
 
-References: https://developers.google.com/youtube/iframe_api_reference and https://developers.google.com/youtube/terms/required-minimum-functionality#embedded-player-api-client-identity . Error 153 is shown explicitly; this approach must be tested in the packaged WKWebView, not inferred from browser success.
+References: https://developers.google.com/youtube/iframe_api_reference and https://developers.google.com/youtube/terms/required-minimum-functionality#embedded-player-api-client-identity . Error 153 is shown explicitly; playback must be tested in the packaged Electron app. The Tauri fallback uses WKWebView on macOS.
 
 ## Download behavior
 
@@ -30,7 +32,7 @@ Sections use `--download-sections`. Fast Cut stream-copies and can land on keyfr
 
 A failed section is never automatically retried as a whole-video download. Some delivery formats still transfer more data than the requested interval; byte-range savings cannot be guaranteed by yt-dlp. No hidden transcoding is performed for ordinary downloads.
 
-Unique output names and `--no-overwrites` protect existing files. Failed/canceled partial files remain for inspection. Pause/resume uses Unix process-group STOP/CONT, preserving the running process, not resumability across app restarts; server connections can expire during a long pause. Cancellation kills the entire process group and the parent is reaped. App exit cancels active downloads. On Windows, pause suspends every thread in the process tree, resume restores them, and cancel runs `taskkill /T /F`; no process groups are used. Windows tools are pinned in `tool-downloads-windows.json` with upstream SHA256 checks; they are not Authenticode-signed.
+Unique output names and `--no-overwrites` protect existing files. Per-job staging folders are removed after success, failure, or cancellation; only verified output is published. Pause/resume uses Unix process-group STOP/CONT, preserving the running process, not resumability across app restarts; server connections can expire during a long pause. Cancellation kills the entire process group and the parent is reaped. App exit cancels active downloads. On Windows, pause suspends every thread in the process tree, resume restores them, and cancel runs `taskkill /T /F`; no process groups are used. Windows tools are pinned in `tool-downloads-windows.json` with upstream SHA256 checks; they are not Authenticode-signed.
 
 Browser cookie access occurs only after the user explicitly chooses a session in Account & Settings. No custom Google login exists. Raw subprocess diagnostics are classified into safe errors and never sent to the UI or logged. Settings store paths and browser choice, not cookie content. Browser authentication is not exercised during anonymous integration tests.
 
@@ -43,3 +45,7 @@ Signed Deno is run with `DENO_V8_FLAGS=--jitless`. A JIT-enabled hardened binary
 On 20 October 2026, the user approved `com.apple.security.cs.disable-library-validation` only for yt-dlp, allowing its PyInstaller process to load bundled Python libraries with different signing identities. `scripts/package-macos.mjs` signs that executable with `src-tauri/yt-dlp.entitlements.plist`, then re-seals the main app without recursively re-signing the other executables. It verifies that the exception is absent from the main app, FFmpeg, FFprobe, and Deno, and that no JIT entitlement is present. Hardened runtime remains enabled. No system-wide setting, Keychain permission, or Gatekeeper exception is changed.
 
 The packaging workflow verifies the signed yt-dlp and Deno runtimes before creating the DMG. Release media integration uses the exact packaged executables, bundled CA store, and JIT-disabled environment. `release-artifacts.json` records hashes after final signing; `release-media-test-results.json` records real output inspection and decode results. See `SIGNING_APPROVAL.md` for the scope and risk of the approved exception.
+
+## Electron signing
+
+The preceding Tauri signing details apply to the preserved fallback and existing releases. Electron bundles are currently ad hoc signed with hardened runtime disabled for Chromium compatibility; Chromium helpers use the V8 JIT entitlement. Media tools keep their separate hardened signatures and Deno remains JIT-disabled. Only yt-dlp receives the existing Python library-validation exception. Public Developer ID signing and notarization require separate validation.

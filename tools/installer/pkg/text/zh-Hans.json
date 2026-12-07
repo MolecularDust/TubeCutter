@@ -5,7 +5,7 @@
  "w_h": "接下来会发生什么",
  "w_li1": "在接下来的几个屏幕中点按<b>继续</b>，然后点按<b>安装</b>。Mac 会要求你输入一次密码。",
  "w_li2": "完成后，TubeCutter 会自动打开。",
- "w_muted": "需要搭载 Apple 芯片的 Mac，并运行 macOS 11（Big Sur）或更高版本。",
+ "w_muted": "需要搭载 Apple 芯片的 Mac，并运行 macOS @MIN_MACOS@或更高版本。",
  "r_title": "下载之前",
  "r_p": "有些视频只有登录后才能打开。TubeCutter 可以使用自己的 YouTube 登录，也可以借用你浏览器中的登录。除 YouTube 外，不会向任何地方发送任何内容。",
  "r_b_h": "使用应用自己的登录",

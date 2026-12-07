@@ -51,11 +51,11 @@ TubeCutter는 필요한 YouTube 동영상 구간만 정확히 저장하는 가�
   <img src="../images/tubecutter-main.webp" alt="TubeCutter 메인 윈도우: YouTube 링크를 붙여넣고, 동영상을 미리 보고, 구간을 선택해 다운로드 대기열에 추가" width="420">
 </p>
 
-**현재 릴리스 상태:** Windows x64 설치 프로그램은 [v0.1.1 릴리스](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1)에 게시되어 있습니다. 코드 서명이 되어 있지 않아 처음 실행할 때 Windows SmartScreen이 경고할 수 있습니다. Apple Silicon용 macOS `.app`과 `.dmg`는 동작하는 로컬 평가 빌드입니다. 서명된 도구의 메타데이터/다운로드 테스트와 서명 및 이미지 무결성 검사는 통과합니다. 사용자가 승인한 라이브러리 검증 예외는 yt-dlp에만 적용되며, 메인 앱은 검증을 유지하고 Deno는 JIT를 끈 채 실행됩니다. [서명 세부 정보](../SIGNING_APPROVAL.md)를 참고하세요. 이 빌드는 임시(ad hoc) 서명이며 Developer ID 서명이나 공증은 되어 있지 않습니다.
+[**0.2.0**](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.2.0) — TubeCutter가 더 안정적인 크로스 플랫폼 환경을 위해 Tauri에서 Electron으로 이전했습니다.
 
 ## 다운로드
 
-- **Windows:** [최신 릴리스 다운로드](https://github.com/MolecularDust/TubeCutter/releases/latest). 일반 설치 또는 휴대용 복사본을 선택하세요.
+- **Windows:** [최신 릴리스 다운로드](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). 일반 설치 또는 휴대용 복사본을 선택하세요.
 - **macOS:** [최신 릴리스 다운로드](https://github.com/MolecularDust/TubeCutter/releases/latest).
 
 ## YouTube 접근 설정

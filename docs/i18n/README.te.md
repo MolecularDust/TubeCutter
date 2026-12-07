@@ -51,11 +51,11 @@ TubeCutter అనేది YouTube వీడియోలో మీకు అవ�
   <img src="../images/tubecutter-main.webp" alt="TubeCutter ప్రధాన విండో: YouTube లింక్‌ను అతికించండి, వీడియో ప్రివ్యూ చూడండి, ఒక భాగాన్ని ఎంచుకుని డౌన్‌లోడ్ క్యూకు జోడించండి" width="420">
 </p>
 
-**ప్రస్తుత రిలీజ్ స్థితి:** Windows x64 సెటప్ [v0.1.1 రిలీజ్](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1)లో ప్రచురించబడింది. ఇది కోడ్-సైన్ చేయబడలేదు, కాబట్టి మొదటిసారి నడిపినప్పుడు Windows SmartScreen హెచ్చరించవచ్చు. Apple Silicon కోసం macOS `.app`, `.dmg` పని చేసే స్థానిక మూల్యాంకన బిల్డ్‌లు. సంతకం చేసిన టూల్స్ మెటాడేటా/డౌన్‌లోడ్ పరీక్షలు, సంతకం మరియు ఇమేజ్ సమగ్రత తనిఖీలు ఉత్తీర్ణమవుతాయి. వినియోగదారు ఆమోదించిన లైబ్రరీ-ధ్రువీకరణ మినహాయింపు yt-dlpకి మాత్రమే వర్తిస్తుంది; ప్రధాన యాప్ ధ్రువీకరణను కొనసాగిస్తుంది, Deno JIT లేకుండా నడుస్తుంది. [సైనింగ్ వివరాలు](../SIGNING_APPROVAL.md) చూడండి. ఈ బిల్డ్ ad hoc సంతకంతో ఉంది, Developer ID సంతకం కాదు, నోటరైజ్ కూడా కాలేదు.
+[**0.2.0**](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.2.0) — వివిధ ప్లాట్‌ఫారమ్‌లపై మరింత స్థిరమైన అనుభవం కోసం TubeCutter Tauri నుండి Electronకు మారింది.
 
 ## డౌన్‌లోడ్
 
-- **Windows:** [తాజా రిలీజ్‌ను డౌన్‌లోడ్ చేయండి](https://github.com/MolecularDust/TubeCutter/releases/latest). సాధారణ ఇన్‌స్టాల్ లేదా పోర్టబుల్ కాపీని ఎంచుకోండి.
+- **Windows:** [తాజా రిలీజ్‌ను డౌన్‌లోడ్ చేయండి](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). సాధారణ ఇన్‌స్టాల్ లేదా పోర్టబుల్ కాపీని ఎంచుకోండి.
 - **macOS:** [తాజా రిలీజ్‌ను డౌన్‌లోడ్ చేయండి](https://github.com/MolecularDust/TubeCutter/releases/latest).
 
 ## YouTube యాక్సెస్‌ను సెట్ చేయండి

@@ -51,11 +51,11 @@ TubeCutter 是保存 YouTube 视频中所需片段的最快方式。粘贴链接
   <img src="../images/tubecutter-main.webp" alt="TubeCutter 主窗口：粘贴 YouTube 链接、预览视频、选择片段并添加到下载队列" width="420">
 </p>
 
-**当前发布状态：** Windows x64 安装程序已发布在 [v0.1.1 发布版](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1)。它没有代码签名，因此 Windows SmartScreen 在首次运行时可能会发出警告。适用于 Apple 芯片的 macOS `.app` 和 `.dmg` 是可正常使用的本地评估版本。已签名工具的元数据/下载测试以及签名和镜像完整性检查均已通过。用户批准的库验证例外只适用于 yt-dlp；主应用保持验证，Deno 在禁用 JIT 的情况下运行。参见[签名详情](../SIGNING_APPROVAL.md)。该版本为临时（ad hoc）签名，未使用 Developer ID 签名，也未经过公证。
+[**0.2.0**](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.2.0) — TubeCutter 已从 Tauri 迁移到 Electron，以提供更稳定的跨平台体验。
 
 ## 下载
 
-- **Windows：** [下载最新版本](https://github.com/MolecularDust/TubeCutter/releases/latest)。可选择常规安装或便携版。
+- **Windows：** [下载最新版本](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1)。可选择常规安装或便携版。
 - **macOS：** [下载最新版本](https://github.com/MolecularDust/TubeCutter/releases/latest)。
 
 ## 设置 YouTube 访问

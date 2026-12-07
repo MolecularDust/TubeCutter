@@ -9,7 +9,6 @@
   "canceled": "İptal edildi",
   "Open the desktop application to analyze and download. Browser mode is a UI preview.": "Analiz etmek ve indirmek için masaüstü uygulamasını açın. Tarayıcı modu yalnızca arayüz önizlemesidir.",
   "YouTube rejected the player identity (error 153). Try reopening the app; this WebView may not send the required Referer.": "YouTube oynatıcı kimliğini reddetti (hata 153). Uygulamayı yeniden açmayı deneyin; bu WebView gerekli Referer bilgisini göndermiyor olabilir.",
-  "The owner does not allow this video to be embedded. Downloads may still be available.": "Sahibi bu videonun gömülmesine izin vermiyor. İndirme yine de mümkün olabilir.",
   "YouTube player error {0}. Check video availability and network access.": "YouTube oynatıcı hatası {0}. Videonun kullanılabilirliğini ve ağ erişimini kontrol edin.",
   "Your videos. Your way.": "Videolarınız. Sizin tarzınızda.",
   "Account & Settings": "Hesap ve Ayarlar",
@@ -131,5 +130,10 @@
   "Length must be positive and fit within the video.": "Uzunluk pozitif olmalı ve videoya sığmalıdır.",
   "Length must be positive and fit within the video and padding.": "Uzunluk pozitif olmalı ve videoya ve paya sığmalıdır.",
   "Show in Explorer": "Gezgin'de göster",
-  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "Bir tarayıcı seçmek, analiz veya indirme sırasında yt-dlp'nin o tarayıcının çerezlerini okumasına izin verir. Önce o tarayıcıyı kapatın. Çerezler hiçbir zaman gösterilmez veya uygulama ayarlarına kopyalanmaz."
+  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "Bir tarayıcı seçmek, analiz veya indirme sırasında yt-dlp'nin o tarayıcının çerezlerini okumasına izin verir. Önce o tarayıcıyı kapatın. Çerezler hiçbir zaman gösterilmez veya uygulama ayarlarına kopyalanmaz.",
+  "Play after seeking": "Konum değiştirince oynat",
+  "Speed averaging (seconds)": "Hız ortalaması (saniye)",
+  "YouTube blocked this embedded preview (error {0}). Downloads may still be available.": "YouTube bu gömülü önizlemeyi engelledi (hata {0}). İndirme hâlâ mümkün olabilir.",
+  "Open video in app ↗": "Videoyu uygulamada aç ↗",
+  "The preview uses the app’s YouTube session, even when downloads use browser cookies. After signing in here, click Analyze again.": "İndirmelerde tarayıcı çerezleri kullanılsa bile önizleme uygulamanın YouTube oturumunu kullanır. Burada oturum açtıktan sonra tekrar Analiz et seçeneğine tıklayın."
 }

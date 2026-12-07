@@ -5,7 +5,7 @@
  "w_h": "Apa yang terjadi selanjutnya",
  "w_li1": "Klik <b>Lanjutkan</b> di layar-layar berikutnya, lalu <b>Instal</b>. Mac Anda meminta kata sandi satu kali.",
  "w_li2": "TubeCutter terbuka sendiri setelah selesai.",
- "w_muted": "Memerlukan macOS 11 (Big Sur) atau lebih baru pada Mac dengan chip Apple.",
+ "w_muted": "Memerlukan macOS @MIN_MACOS@ atau lebih baru pada Mac dengan chip Apple.",
  "r_title": "Sebelum mengunduh",
  "r_p": "Beberapa video hanya bisa dibuka oleh pemirsa yang sudah masuk. TubeCutter dapat memakai login YouTube miliknya sendiri atau meminjam dari browser Anda. Tidak ada yang dikirim ke mana pun kecuali ke YouTube.",
  "r_b_h": "Memakai login bawaan aplikasi",

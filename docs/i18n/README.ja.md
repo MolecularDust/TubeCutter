@@ -51,11 +51,11 @@ TubeCutterは、必要なYouTube動画の部分をぴったり保存できる最
   <img src="../images/tubecutter-main.webp" alt="TubeCutterのメインウインドウ：YouTubeのリンクを貼り付け、動画をプレビューし、区間を選んでダウンロードキューに追加" width="420">
 </p>
 
-**現在のリリース状況：** Windows x64用セットアップは[v0.1.1リリース](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1)で公開されています。コード署名はされていないため、初回起動時にWindows SmartScreenが警告を表示することがあります。Apple Silicon向けmacOSの`.app`と`.dmg`は、動作するローカル評価ビルドです。署名済みツールのメタデータ／ダウンロードテストと、署名およびイメージの整合性チェックに合格しています。ユーザーが承認したライブラリ検証の例外はyt-dlpにのみ適用され、メインアプリは検証を維持し、DenoはJITを無効にして動作します。[署名の詳細](../SIGNING_APPROVAL.md)を参照してください。このビルドはアドホック署名で、Developer ID署名も公証もされていません。
+[**0.2.0**](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.2.0) — TubeCutter は、より安定したクロスプラットフォーム体験のため、Tauri から Electron に移行しました。
 
 ## ダウンロード
 
-- **Windows：** [最新リリースをダウンロード](https://github.com/MolecularDust/TubeCutter/releases/latest)。通常のインストールか、ポータブル版を選びます。
+- **Windows：** [最新リリースをダウンロード](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1)。通常のインストールか、ポータブル版を選びます。
 - **macOS：** [最新リリースをダウンロード](https://github.com/MolecularDust/TubeCutter/releases/latest)。
 
 ## YouTubeアクセスの設定

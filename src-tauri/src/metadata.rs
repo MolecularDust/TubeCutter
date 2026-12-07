@@ -7,10 +7,11 @@ use std::{
 };
 const LIFETIME: Duration = Duration::from_secs(20 * 60);
 const CAPACITY: usize = 4;
+type Entry = (String, Instant, Arc<Vec<u8>>);
 #[derive(Default)]
-pub struct MetadataCache(Mutex<Vec<(String, Instant, Arc<Vec<u8>>)>>);
+pub struct MetadataCache(Mutex<Vec<Entry>>);
 impl MetadataCache {
-    fn lock(&self) -> std::sync::MutexGuard<'_, Vec<(String, Instant, Arc<Vec<u8>>)>> {
+    fn lock(&self) -> std::sync::MutexGuard<'_, Vec<Entry>> {
         self.0.lock().unwrap_or_else(|e| e.into_inner())
     }
     pub fn put(&self, video: &str, json: Vec<u8>) {

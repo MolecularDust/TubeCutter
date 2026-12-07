@@ -5,7 +5,7 @@
  "w_h": "Ce qui va se passer",
  "w_li1": "Cliquez sur <b>Continuer</b> dans les écrans suivants, puis sur <b>Installer</b>. Votre Mac demande une fois votre mot de passe.",
  "w_li2": "TubeCutter s’ouvre tout seul à la fin.",
- "w_muted": "Nécessite macOS 11 (Big Sur) ou plus récent sur un Mac avec puce Apple.",
+ "w_muted": "Nécessite macOS @MIN_MACOS@ ou plus récent sur un Mac avec puce Apple.",
  "r_title": "Avant de télécharger",
  "r_p": "Certaines vidéos ne s’ouvrent que pour un spectateur connecté. TubeCutter peut utiliser sa propre connexion YouTube ou en emprunter une à votre navigateur. Rien n’est envoyé ailleurs qu’à YouTube.",
  "r_b_h": "Utiliser la connexion propre à l’app",

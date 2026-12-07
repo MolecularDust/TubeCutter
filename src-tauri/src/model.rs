@@ -1,5 +1,5 @@
 use serde::{Deserialize, Serialize};
-#[derive(Clone, Default, Serialize, Deserialize)]
+#[derive(Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Settings {
     #[serde(skip)]
@@ -8,6 +8,23 @@ pub struct Settings {
     pub browser: String,
     pub cookies_file: String,
     pub appearance: String,
+    #[serde(default = "default_speed_average_seconds")]
+    pub speed_average_seconds: f64,
+}
+fn default_speed_average_seconds() -> f64 {
+    3.0
+}
+impl Default for Settings {
+    fn default() -> Self {
+        Self {
+            session_file: None,
+            destination: String::new(),
+            browser: String::new(),
+            cookies_file: String::new(),
+            appearance: String::new(),
+            speed_average_seconds: default_speed_average_seconds(),
+        }
+    }
 }
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -332,5 +349,23 @@ mod speed_tests {
         assert_eq!(format_size(1234), "1.2 KB");
         assert_eq!(format_speed(f64::NAN), "");
         assert_eq!(format_speed(-1.), "");
+    }
+}
+
+#[cfg(test)]
+mod settings_tests {
+    use super::*;
+    #[test]
+    fn speed_window_defaults_to_three_seconds_without_resetting_legacy_preferences() {
+        assert_eq!(Settings::default().speed_average_seconds, 3.0);
+        let settings: Settings = serde_json::from_value(serde_json::json!({
+            "destination": "saved-folder", "browser": "firefox", "cookiesFile": "",
+            "appearance": "dark"
+        })).unwrap();
+        assert_eq!(settings.speed_average_seconds, 3.0);
+        assert_eq!(settings.destination, "saved-folder");
+        assert_eq!(settings.browser, "firefox");
+        assert_eq!(settings.appearance, "dark");
+        assert_eq!(serde_json::to_value(settings).unwrap()["speedAverageSeconds"], 3.0);
     }
 }

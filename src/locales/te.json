@@ -9,7 +9,6 @@
   "canceled": "రద్దు చేయబడింది",
   "Open the desktop application to analyze and download. Browser mode is a UI preview.": "విశ్లేషించడానికి, డౌన్‌లోడ్ చేయడానికి డెస్క్‌టాప్ యాప్‌ను తెరవండి. బ్రౌజర్ మోడ్ కేవలం ఇంటర్‌ఫేస్ ప్రివ్యూ మాత్రమే.",
   "YouTube rejected the player identity (error 153). Try reopening the app; this WebView may not send the required Referer.": "YouTube ప్లేయర్ గుర్తింపును తిరస్కరించింది (లోపం 153). యాప్‌ను మళ్లీ తెరిచి చూడండి; ఈ WebView అవసరమైన Referer పంపకపోవచ్చు.",
-  "The owner does not allow this video to be embedded. Downloads may still be available.": "ఈ వీడియోను ఎంబెడ్ చేయడానికి యజమాని అనుమతించలేదు. అయినా డౌన్‌లోడ్ సాధ్యం కావచ్చు.",
   "YouTube player error {0}. Check video availability and network access.": "YouTube ప్లేయర్ లోపం {0}. వీడియో అందుబాటులో ఉందో లేదో, నెట్‌వర్క్ కనెక్షన్‌ను తనిఖీ చేయండి.",
   "Your videos. Your way.": "మీ వీడియోలు. మీ పద్ధతిలో.",
   "Account & Settings": "ఖాతా & సెట్టింగ్‌లు",
@@ -131,5 +130,10 @@
   "Length must be positive and fit within the video.": "నిడివి ధనాత్మకంగా ఉండాలి, వీడియోలో ఇమడాలి.",
   "Length must be positive and fit within the video and padding.": "నిడివి ధనాత్మకంగా ఉండాలి, వీడియో మరియు ప్యాడింగ్‌లో ఇమడాలి.",
   "Show in Explorer": "ఎక్స్‌ప్లోరర్‌లో చూపించు",
-  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "బ్రౌజర్‌ను ఎంచుకుంటే విశ్లేషించేటప్పుడు లేదా డౌన్‌లోడ్ చేసేటప్పుడు yt-dlp ఆ బ్రౌజర్ కుకీలను చదవగలదు. ముందుగా ఆ బ్రౌజర్‌ను మూసివేయండి. కుకీలు ఎప్పుడూ ముద్రించబడవు లేదా యాప్ సెట్టింగ్‌లకు కాపీ చేయబడవు."
+  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "బ్రౌజర్‌ను ఎంచుకుంటే విశ్లేషించేటప్పుడు లేదా డౌన్‌లోడ్ చేసేటప్పుడు yt-dlp ఆ బ్రౌజర్ కుకీలను చదవగలదు. ముందుగా ఆ బ్రౌజర్‌ను మూసివేయండి. కుకీలు ఎప్పుడూ ముద్రించబడవు లేదా యాప్ సెట్టింగ్‌లకు కాపీ చేయబడవు.",
+  "Play after seeking": "స్థానం మార్చిన తర్వాత ప్లే చేయి",
+  "Speed averaging (seconds)": "వేగం సగటు కాలం (సెకన్లు)",
+  "YouTube blocked this embedded preview (error {0}). Downloads may still be available.": "YouTube ఈ పొందుపరిచిన ప్రివ్యూను నిరోధించింది (లోపం {0}). డౌన్‌లోడ్ ఇంకా అందుబాటులో ఉండవచ్చు.",
+  "Open video in app ↗": "యాప్‌లో వీడియో తెరవండి ↗",
+  "The preview uses the app’s YouTube session, even when downloads use browser cookies. After signing in here, click Analyze again.": "డౌన్‌లోడ్‌లకు బ్రౌజర్ కుకీలను ఉపయోగించినా ప్రివ్యూ యాప్ యొక్క YouTube సెషన్‌ను ఉపయోగిస్తుంది. ఇక్కడ సైన్ ఇన్ చేసిన తర్వాత మళ్లీ విశ్లేషించండి."
 }

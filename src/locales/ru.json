@@ -9,7 +9,6 @@
   "canceled": "Отменено",
   "Open the desktop application to analyze and download. Browser mode is a UI preview.": "Откройте настольное приложение, чтобы анализировать и скачивать. Режим браузера — это только предпросмотр интерфейса.",
   "YouTube rejected the player identity (error 153). Try reopening the app; this WebView may not send the required Referer.": "YouTube отклонил идентификацию плеера (ошибка 153). Попробуйте перезапустить приложение: этот WebView мог не передать нужный Referer.",
-  "The owner does not allow this video to be embedded. Downloads may still be available.": "Владелец не разрешает встраивать это видео. Скачать его всё равно может быть возможно.",
   "YouTube player error {0}. Check video availability and network access.": "Ошибка плеера YouTube: {0}. Проверьте доступность видео и подключение к сети.",
   "Your videos. Your way.": "Ваши видео. По-вашему.",
   "Account & Settings": "Аккаунт и настройки",
@@ -131,5 +130,10 @@
   "Length must be positive and fit within the video.": "Длина должна быть положительной и укладываться в видео.",
   "Length must be positive and fit within the video and padding.": "Длина должна быть положительной и укладываться в видео с запасом.",
   "Show in Explorer": "Показать в Проводнике",
-  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "Выбор браузера разрешает yt-dlp читать его cookie при анализе или загрузке. Сначала закройте этот браузер. Cookie никогда не выводятся и не копируются в настройки приложения."
+  "Selecting a browser authorizes yt-dlp to read its cookies when you analyze or download. Close that browser first. Cookies are never printed or copied into app settings.": "Выбор браузера разрешает yt-dlp читать его cookie при анализе или загрузке. Сначала закройте этот браузер. Cookie никогда не выводятся и не копируются в настройки приложения.",
+  "Play after seeking": "Воспроизводить после перемещения",
+  "Speed averaging (seconds)": "Усреднение скорости (секунды)",
+  "YouTube blocked this embedded preview (error {0}). Downloads may still be available.": "YouTube заблокировал этот встроенный предпросмотр (ошибка {0}). Скачивание может оставаться доступным.",
+  "Open video in app ↗": "Открыть видео в приложении ↗",
+  "The preview uses the app’s YouTube session, even when downloads use browser cookies. After signing in here, click Analyze again.": "Предпросмотр использует сеанс YouTube приложения, даже если для скачивания выбраны cookies браузера. После входа здесь снова нажмите «Анализировать»."
 }

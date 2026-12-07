@@ -51,11 +51,11 @@ TubeCutter ist der schnellste Weg, genau den Teil eines YouTube-Videos zu speich
   <img src="../images/tubecutter-main.webp" alt="TubeCutter-Hauptfenster: einen YouTube-Link einfügen, das Video ansehen, einen Abschnitt wählen und ihn zur Download-Warteschlange hinzufügen" width="420">
 </p>
 
-**Aktueller Stand der Veröffentlichung:** Das Windows-x64-Setup ist im [Release v0.1.1](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1) veröffentlicht. Es ist nicht code-signiert, daher kann Windows SmartScreen beim ersten Start warnen. Die macOS-Versionen für Apple Silicon (`.app` und `.dmg`) sind funktionsfähige lokale Testbuilds. Prüfungen der signierten Tools (Metadaten und Downloads) sowie der Signatur- und Image-Integrität bestehen. Die ausdrücklich genehmigte Ausnahme von der Bibliotheksvalidierung gilt nur für yt-dlp; die Haupt-App behält die Validierung, und Deno läuft ohne JIT. Siehe [Signaturdetails](../SIGNING_APPROVAL.md). Der Build ist ad hoc signiert, weder mit Developer ID signiert noch notarisiert.
+[**0.2.0**](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.2.0) — TubeCutter ist für eine stabilere plattformübergreifende Nutzung von Tauri zu Electron gewechselt.
 
 ## Herunterladen
 
-- **Windows:** [Neueste Version herunterladen](https://github.com/MolecularDust/TubeCutter/releases/latest). Wählen Sie eine normale Installation oder eine portable Kopie.
+- **Windows:** [Neueste Version herunterladen](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). Wählen Sie eine normale Installation oder eine portable Kopie.
 - **macOS:** [Neueste Version herunterladen](https://github.com/MolecularDust/TubeCutter/releases/latest).
 
 ## YouTube-Zugriff einrichten

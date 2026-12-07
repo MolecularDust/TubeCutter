@@ -1,7 +1,7 @@
 {
-  "name": "video-downloader",
+  "name": "tubecutter",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
@@ -12,15 +12,27 @@
     "readme:languages": "node scripts/readme-languages.mjs",
     "readme:check": "node scripts/readme-languages.mjs --check",
     "tauri": "tauri",
-    "desktop": "node scripts/desktop.mjs dev",
+    "desktop": "node scripts/electron.mjs dev",
     "package": "node scripts/package-macos.mjs",
-    "package:installer": "bash tools/installer/make_installer.sh",
+    "package:installer": "node scripts/package-macos.mjs",
     "install:tools:windows": "node scripts/install-tools-windows.mjs",
-    "package:windows": "node scripts/package-windows.mjs",
-    "package:windows-installer": "node scripts/package-windows-installer.mjs",
+    "package:windows": "node scripts/electron.mjs package --win nsis",
+    "package:windows-installer": "node scripts/electron.mjs package --win nsis",
     "prepare:sidecars": "node scripts/prepare-sidecars.mjs",
     "format": "prettier --write src scripts docs README.md",
-    "package:dev": "npm run prepare:sidecars && node scripts/desktop.mjs build --debug --bundles app --config src-tauri/tauri.dev-bundle.conf.json && node scripts/embed-yt-dlp.mjs src-tauri/target/debug/bundle/macos/TubeCutter.app --reseal"
+    "package:dev": "node scripts/electron.mjs package --dir",
+    "desktop:tauri": "node scripts/desktop.mjs dev",
+    "package:tauri": "node scripts/package-macos-tauri.mjs",
+    "build:worker": "node scripts/electron.mjs worker",
+    "build:electron": "node scripts/electron.mjs build",
+    "package:electron": "node scripts/electron.mjs package",
+    "test:electron": "node --test electron/*.test.mjs",
+    "smoke:electron": "node scripts/smoke-electron.mjs",
+    "package:installer:tauri": "bash tools/installer/make_installer.sh src-tauri/target/release/bundle/macos/TubeCutter.app",
+    "package:windows:tauri": "node scripts/package-windows.mjs",
+    "package:windows-installer:tauri": "node scripts/package-windows-installer.mjs",
+    "package:dev:tauri": "npm run prepare:sidecars && node scripts/desktop.mjs build --debug --bundles app --config src-tauri/tauri.dev-bundle.conf.json && node scripts/embed-yt-dlp.mjs src-tauri/target/debug/bundle/macos/TubeCutter.app --reseal",
+    "test:packaging": "python3 -m unittest discover -s tools/tests"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.8",
@@ -38,6 +50,14 @@
     "typescript": "^5.9",
     "typescript-eslint": "^8.0",
     "vite": "^8.3.4",
-    "vitest": "^5.0.5"
-  }
+    "vitest": "^5.0.5",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "main": "electron/main.mjs",
+  "overrides": {
+    "tar": "8.1.3"
+  },
+  "description": "Download and trim YouTube videos",
+  "author": "MolecularDust"
 }

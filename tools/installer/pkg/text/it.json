@@ -5,7 +5,7 @@
  "w_h": "Cosa succede dopo",
  "w_li1": "Fai clic su <b>Continua</b> nelle schermate successive, poi su <b>Installa</b>. Il Mac chiede la password una sola volta.",
  "w_li2": "TubeCutter si apre da solo al termine.",
- "w_muted": "Richiede macOS 11 (Big Sur) o successivo su un Mac con chip Apple.",
+ "w_muted": "Richiede macOS @MIN_MACOS@ o successivo su un Mac con chip Apple.",
  "r_title": "Prima di scaricare",
  "r_p": "Alcuni video si aprono solo per chi ha effettuato l’accesso. TubeCutter può usare il proprio accesso a YouTube o prenderne uno in prestito dal tuo browser. Non viene inviato nulla se non a YouTube.",
  "r_b_h": "Usare l’accesso dell’app",

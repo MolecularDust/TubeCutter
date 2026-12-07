@@ -5,7 +5,7 @@
  "w_h": "Wie es weitergeht",
  "w_li1": "Klicke auf den nächsten Seiten auf <b>Fortfahren</b>, dann auf <b>Installieren</b>. Dein Mac fragt einmal nach deinem Passwort.",
  "w_li2": "TubeCutter öffnet sich von selbst, sobald es fertig ist.",
- "w_muted": "Benötigt macOS 11 (Big Sur) oder neuer auf einem Mac mit Apple Chip.",
+ "w_muted": "Benötigt macOS @MIN_MACOS@ oder neuer auf einem Mac mit Apple Chip.",
  "r_title": "Bevor du etwas herunterlädst",
  "r_p": "Manche Videos lassen sich nur mit angemeldetem Konto öffnen. TubeCutter kann seine eigene YouTube-Anmeldung nutzen oder eine aus deinem Browser leihen. Es wird nichts irgendwohin gesendet außer an YouTube.",
  "r_b_h": "Die Anmeldung der App nutzen",
