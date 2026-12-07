@@ -13,6 +13,7 @@ React 19 and TypeScript render the interface. Electron 45.6.1 owns Chromium, a s
 - rfd native dialogs: MIT, https://github.com/PolyMeilex/rfd
 - yt-dlp standalone macOS executable: upstream release, includes Python; executable distribution contains additional dependencies and follows upstream bundled licensing (GPLv3+). https://github.com/yt-dlp/yt-dlp/blob/master/THIRD_PARTY_LICENSES.txt
 - FFmpeg / FFprobe: static ARM64 release from https://ffmpeg.martin-riedl.de/ ; build enables GPL and version3, including x264/x265 and other libraries. Treat these builds as GPLv3+. Corresponding sources/build recipe must accompany public redistribution under applicable licenses. https://github.com/FFmpeg/FFmpeg and https://github.com/markus-perl/ffmpeg-build-script
+- Windows FFmpeg / FFprobe: native x64 and ARM64 GPL builds from https://github.com/FFmpeg-Builds/FFmpeg-Builds (formerly BtbN). Downloads pin the November 30, 2026 month-end archives and SHA256 digests; upstream retains month-end builds for two years, while ordinary daily builds expire after fourteen days. Update these pins before their retention expires. The exact build is `N-129410-g7deb6639f9`; retain corresponding sources, dependency notices, and build recipes when distributing it.
 - Deno: MIT with third-party notices, https://github.com/denoland/deno
 - YouTube IFrame API is loaded from YouTube, subject to Google's API terms and required player behavior. Player controls remain unobstructed.
 
