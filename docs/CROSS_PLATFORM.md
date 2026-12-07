@@ -55,6 +55,8 @@ Each job prepares checksum-verified media tools, tests the frontend and native R
 
 Successful jobs retain their setup executable, SHA256 checksum, and build manifest as separate **TubeCutter-Windows-x64** and **TubeCutter-Windows-arm64** artifacts for 30 days. Download them from the workflow run's **Artifacts** section. Builds do not publish or replace GitHub Release assets automatically. Test installation, real account sign-in, preview, downloads, and trimming on Windows before publishing a Windows release.
 
+Use the [Windows testing handoff](WINDOWS_HANDOFF.md) as a ready-to-paste message for the chat on the Windows test machine.
+
 Windows pause, resume, and cancel act on the whole process tree, because the yt-dlp executable starts a child process. Process control has a unit test on Windows. The complete download, cut, and cancel flow in the installed app still needs manual testing, including preview, clipboard, folder selection, cancellation cleanup, and queue clearing.
 
 ## Windows version: remaining work
