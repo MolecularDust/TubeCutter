@@ -1,0 +1,131 @@
+name: Windows installers
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Windows ${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: windows-2025
+            target: x86_64-pc-windows-msvc
+            unpacked: win-unpacked
+          - arch: arm64
+            runner: windows-11-arm
+            target: aarch64-pc-windows-msvc
+            unpacked: win-arm64-unpacked
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      CARGO_INCREMENTAL: "0"
+      CARGO_NET_RETRY: "5"
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up native Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          architecture: ${{ matrix.arch }}
+          cache: npm
+
+      - name: Set up native Rust
+        env:
+          RUST_TOOLCHAIN: stable-${{ matrix.target }}
+          EXPECTED_ARCH: ${{ matrix.arch }}
+        run: |
+          node -e "if (process.platform !== 'win32' || process.arch !== process.env.EXPECTED_ARCH) throw Error('Native Windows Node architecture mismatch')"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          rustup toolchain install $env:RUST_TOOLCHAIN --profile minimal --component clippy
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          rustup override set $env:RUST_TOOLCHAIN
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          rustc -vV
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Prepare checksum-verified Windows media tools
+        run: npm run install:tools:windows
+
+      - name: Check frontend
+        run: |
+          npm run lint
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run test:electron
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run i18n:check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run readme:check
+
+      - name: Test Windows worker and process control
+        run: cargo test --locked --manifest-path src-tauri/Cargo.toml --no-default-features --features electron-worker --lib
+
+      - name: Check Windows worker
+        run: cargo clippy --locked --manifest-path src-tauri/Cargo.toml --no-default-features --features electron-worker --bin tubecutter-worker -- -D warnings
+
+      - name: Build native Electron installer
+        run: npm run package:windows -- --${{ matrix.arch }} --publish never
+
+      - name: Verify packaged architecture and media runtime
+        run: node scripts/verify-windows-package.mjs dist-electron/${{ matrix.unpacked }} ${{ matrix.arch }}
+
+      - name: Check packaged worker
+        env:
+          TUBECUTTER_TEST_WORKER: dist-electron/${{ matrix.unpacked }}/resources/worker/tubecutter-worker.exe
+          TUBECUTTER_TEST_MEDIA: dist-electron/${{ matrix.unpacked }}/resources/media
+        run: node scripts/smoke-worker.mjs
+
+      - name: Check packaged app startup
+        timeout-minutes: 3
+        run: node scripts/smoke-electron.mjs dist-electron/${{ matrix.unpacked }}/TubeCutter.exe
+
+      - name: Check packaged account flow with synthetic pages
+        timeout-minutes: 3
+        env:
+          TUBECUTTER_ELECTRON_AUTH_SMOKE: "1"
+        run: node scripts/smoke-electron.mjs dist-electron/${{ matrix.unpacked }}/TubeCutter.exe
+
+      - name: Check packaged settings persistence
+        timeout-minutes: 3
+        env:
+          TUBECUTTER_ELECTRON_SETTINGS_SMOKE: "1"
+        run: node scripts/smoke-electron.mjs dist-electron/${{ matrix.unpacked }}/TubeCutter.exe
+
+      - name: Upload verified installer and checksums
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: TubeCutter-Windows-${{ matrix.arch }}-${{ github.run_number }}
+          path: |
+            dist-electron/TubeCutter_*_Windows_${{ matrix.arch }}_Setup.exe
+            dist-electron/Windows-${{ matrix.arch }}-SHA256SUMS.txt
+            dist-electron/Windows-${{ matrix.arch }}-build.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30

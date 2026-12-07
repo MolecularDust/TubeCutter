@@ -34,6 +34,8 @@ The network check downloads a five-second section of Blender's Big Buck Bunny in
 
 For Windows, first run `npm run install:tools:windows`; that prepares its architecture-specific manifest and sidecars. Do not copy macOS tools to Windows. Each build uses the native worker and tools, regardless of electron-builder architecture flags.
 
+Native x64 and ARM64 Windows builds are automated by `.github/workflows/windows.yml`. Each job verifies the packaged binary architecture and bundled media runtime, then runs the worker and Electron smoke checks before uploading its NSIS installer and checksums. See [automated Windows builds](CROSS_PLATFORM.md#automated-windows-builds) for triggers, downloads, and the remaining hands-on acceptance checks. CI builds do not automatically publish a release.
+
 ## Session and security
 
 Electron uses `com.mike.tubecutter.electron` under the platform application-data folder, with persistent Chromium data separate from Tauri and YouGlish. Settings and signed-in sessions are not imported automatically. Choose the destination again, then sign in to Google, click Connect YouTube, and select App's YouTube session under download authentication. Google credentials stay on Google's pages.
