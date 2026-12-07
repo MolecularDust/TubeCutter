@@ -44,9 +44,10 @@ export async function authSmoke(main) {
       throw new Error("Authentication choice was not saved");
     }
     await choose("opera");
-    assert(
+    assert.equal(
       await ui("!!document.querySelector('[data-sign-in=browser]')"),
-      "external browser option is available for browser authentication",
+      process.platform !== "win32",
+      "external browser action follows platform support for browser authentication",
     );
     await choose("app");
     assert.equal(
