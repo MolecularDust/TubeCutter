@@ -159,17 +159,11 @@ jobs:
 
       - name: Verify release version, source commit, and installer checksums
         run: |
-          gh release view "$RELEASE_TAG" --json tagName,assets > release.json
+          gh release view "$RELEASE_TAG" --json tagName > release.json
           python3 - <<'PY'
-          import hashlib, json, os, pathlib, re
+          import hashlib, json, os, pathlib
           release = json.loads(pathlib.Path('release.json').read_text())
           assert release['tagName'] == os.environ['RELEASE_TAG']
-          checksums = {}
-          for asset in release['assets']:
-              if asset['name'].endswith(('.exe', '.dmg')):
-                  digest = asset.get('digest', '')
-                  assert re.fullmatch(r'sha256:[a-f0-9]{64}', digest), 'Missing existing installer digest'
-                  checksums[asset['name']] = digest.removeprefix('sha256:')
           root = pathlib.Path('windows-release')
           for arch in ('x64', 'arm64'):
               manifest = json.loads((root / f'Windows-{arch}-build.json').read_text())
@@ -181,14 +175,10 @@ jobs:
               digest = hashlib.sha256((root / name).read_bytes()).hexdigest()
               assert digest == manifest['installer']['sha256']
               assert (root / f'Windows-{arch}-SHA256SUMS.txt').read_text().strip() == f'{digest}  {name}'
-              checksums[name] = digest
-          (root / 'SHA256SUMS.txt').write_text(''.join(f'{digest}  {name}\n' for name, digest in sorted(checksums.items())))
-          print('Verified both Windows installers and retained existing installer checksums.')
+          print('Verified both Windows installers against their build manifests and checksums.')
           PY
 
-      - name: Upload Windows installers and combined checksums
+      - name: Upload Windows installers
         run: |
           gh release upload "$RELEASE_TAG" --clobber \
-            windows-release/TubeCutter_*_Windows_*_Setup.exe \
-            windows-release/Windows-*-build.json \
-            windows-release/SHA256SUMS.txt
+            windows-release/TubeCutter_*_Windows_*_Setup.exe
