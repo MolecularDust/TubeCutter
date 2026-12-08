@@ -53,7 +53,7 @@ The [Windows installers workflow](https://github.com/MolecularDust/TubeCutter/ac
 
 Each job prepares checksum-verified media tools, tests the frontend and native Rust worker (including Windows process control), builds the installer, and checks the architecture of the packaged app, worker, media tools, and Visual C++ runtime DLLs. It exercises bundled H.264/AAC encoding and probing, worker IPC, app startup, the synthetic account flow, and settings persistence using disposable profiles. It does not sign in to a real account or depend on live YouTube availability.
 
-Successful jobs retain their setup executable, SHA256 checksum, and build manifest as separate **TubeCutter-Windows-x64** and **TubeCutter-Windows-arm64** artifacts for 30 days. Download them from the workflow run's **Artifacts** section. Builds do not publish or replace GitHub Release assets automatically. Test installation, real account sign-in, preview, downloads, and trimming on Windows before publishing a Windows release.
+Successful jobs retain their setup executable, SHA256 checksum, and build manifest as separate **TubeCutter-Windows-x64** and **TubeCutter-Windows-arm64** artifacts for 30 days. Download them from the workflow run's **Artifacts** section. Normal builds do not publish GitHub Release assets. To publish Windows downloads, manually run the workflow on **main** and set **release_tag** to an existing release such as `v0.2.0`. After both native jobs pass, a separate publishing job verifies the version, source commit, and checksums, then uploads the Windows installers, build manifests, and combined installer checksums. The release tag must match the app version. Existing Windows assets with those exact names are replaced; the macOS installer and release note are preserved. Test installation, real account sign-in, preview, downloads, and trimming on Windows before publishing a Windows release.
 
 Use the [Windows testing handoff](WINDOWS_HANDOFF.md) as a ready-to-paste message for the chat on the Windows test machine.
 
@@ -68,4 +68,4 @@ The macOS build remains the release target with the complete signing and license
 
 ## Electron 0.2.0
 
-The macOS 0.2.0 installer uses Electron. Build it with `npm run package:installer`; its app and installer are staged separately from active preview builds. Electron source supports native Windows packaging, but Windows acceptance testing is pending. The published Windows 0.1.1 setups remain available in their existing release. Legacy packaging commands end in `:tauri`.
+The macOS 0.2.0 installer uses Electron. Build it with `npm run package:installer`; its app and installer are staged separately from active preview builds. Electron source supports native Windows packaging, but Windows acceptance testing is pending. Windows x64 and ARM64 0.2.0 installers are published in the 0.2.0 release; the earlier 0.1.1 setups remain in their own release. Legacy packaging commands end in `:tauri`.

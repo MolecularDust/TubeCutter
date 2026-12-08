@@ -55,7 +55,7 @@ TubeCutter سریع‌ترین راه برای ذخیره‌ی دقیقاً هم
 
 ## بارگیری
 
-- **Windows:** [آخرین نسخه را بارگیری کنید](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). نصب معمولی یا نسخه‌ی قابل‌حمل را انتخاب کنید.
+- **Windows:** [آخرین نسخه را بارگیری کنید](https://github.com/MolecularDust/TubeCutter/releases/latest)
 - **macOS:** [آخرین نسخه را بارگیری کنید](https://github.com/MolecularDust/TubeCutter/releases/latest).
 
 ## راه‌اندازی دسترسی به YouTube

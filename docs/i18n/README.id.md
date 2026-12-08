@@ -55,7 +55,7 @@ TubeCutter adalah cara tercepat untuk menyimpan tepat bagian video YouTube yang 
 
 ## Unduh
 
-- **Windows:** [Unduh rilis terbaru](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). Pilih instalasi biasa atau salinan portabel.
+- **Windows:** [Unduh rilis terbaru](https://github.com/MolecularDust/TubeCutter/releases/latest)
 - **macOS:** [Unduh rilis terbaru](https://github.com/MolecularDust/TubeCutter/releases/latest).
 
 ## Menyiapkan akses YouTube

@@ -55,7 +55,7 @@ TubeCutter는 필요한 YouTube 동영상 구간만 정확히 저장하는 가�
 
 ## 다운로드
 
-- **Windows:** [최신 릴리스 다운로드](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). 일반 설치 또는 휴대용 복사본을 선택하세요.
+- **Windows:** [최신 릴리스 다운로드](https://github.com/MolecularDust/TubeCutter/releases/latest)
 - **macOS:** [최신 릴리스 다운로드](https://github.com/MolecularDust/TubeCutter/releases/latest).
 
 ## YouTube 접근 설정

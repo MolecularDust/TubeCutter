@@ -7,6 +7,12 @@ on:
     branches: [main]
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Existing release to upload installers to (for example v0.2.0); leave empty for builds only"
+        type: string
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -129,3 +135,60 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 30
+
+  publish:
+    name: Publish Windows release downloads
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && inputs.release_tag != '' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RELEASE_TAG: ${{ inputs.release_tag }}
+    steps:
+      - name: Download this run's verified installers
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: TubeCutter-Windows-*-${{ github.run_number }}
+          merge-multiple: true
+          path: windows-release
+
+      - name: Verify release version, source commit, and installer checksums
+        run: |
+          gh release view "$RELEASE_TAG" --json tagName,assets > release.json
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re
+          release = json.loads(pathlib.Path('release.json').read_text())
+          assert release['tagName'] == os.environ['RELEASE_TAG']
+          checksums = {}
+          for asset in release['assets']:
+              if asset['name'].endswith(('.exe', '.dmg')):
+                  digest = asset.get('digest', '')
+                  assert re.fullmatch(r'sha256:[a-f0-9]{64}', digest), 'Missing existing installer digest'
+                  checksums[asset['name']] = digest.removeprefix('sha256:')
+          root = pathlib.Path('windows-release')
+          for arch in ('x64', 'arm64'):
+              manifest = json.loads((root / f'Windows-{arch}-build.json').read_text())
+              assert manifest['architecture'] == arch
+              assert manifest['commit'] == os.environ['GITHUB_SHA'], 'Installer source commit mismatch'
+              assert 'v' + manifest['version'] == os.environ['RELEASE_TAG'], 'Release/app version mismatch'
+              name = f"TubeCutter_{manifest['version']}_Windows_{arch}_Setup.exe"
+              assert manifest['installer']['name'] == name
+              digest = hashlib.sha256((root / name).read_bytes()).hexdigest()
+              assert digest == manifest['installer']['sha256']
+              assert (root / f'Windows-{arch}-SHA256SUMS.txt').read_text().strip() == f'{digest}  {name}'
+              checksums[name] = digest
+          (root / 'SHA256SUMS.txt').write_text(''.join(f'{digest}  {name}\n' for name, digest in sorted(checksums.items())))
+          print('Verified both Windows installers and retained existing installer checksums.')
+          PY
+
+      - name: Upload Windows installers and combined checksums
+        run: |
+          gh release upload "$RELEASE_TAG" --clobber \
+            windows-release/TubeCutter_*_Windows_*_Setup.exe \
+            windows-release/Windows-*-build.json \
+            windows-release/SHA256SUMS.txt

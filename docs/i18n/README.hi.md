@@ -55,7 +55,7 @@ TubeCutter किसी YouTube वीडियो का ठीक वही �
 
 ## डाउनलोड
 
-- **Windows:** [नवीनतम रिलीज़ डाउनलोड करें](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1)। सामान्य इंस्टॉल या पोर्टेबल कॉपी चुनें।
+- **Windows:** [नवीनतम रिलीज़ डाउनलोड करें](https://github.com/MolecularDust/TubeCutter/releases/latest)
 - **macOS:** [नवीनतम रिलीज़ डाउनलोड करें](https://github.com/MolecularDust/TubeCutter/releases/latest)।
 
 ## YouTube एक्सेस सेट करें
