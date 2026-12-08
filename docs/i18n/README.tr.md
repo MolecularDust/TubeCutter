@@ -55,7 +55,7 @@ TubeCutter, bir YouTube videosunun ihtiyacınız olan bölümünü tam olarak ka
 
 ## İndirme
 
-- **Windows:** [En son sürümü indirin](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). Normal kurulum veya taşınabilir kopya seçin.
+- **Windows:** [En son sürümü indirin](https://github.com/MolecularDust/TubeCutter/releases/latest)
 - **macOS:** [En son sürümü indirin](https://github.com/MolecularDust/TubeCutter/releases/latest).
 
 ## YouTube erişimini ayarlama

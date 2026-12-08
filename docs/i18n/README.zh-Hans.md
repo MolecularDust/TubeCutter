@@ -55,7 +55,7 @@ TubeCutter 是保存 YouTube 视频中所需片段的最快方式。粘贴链接
 
 ## 下载
 
-- **Windows：** [下载最新版本](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1)。可选择常规安装或便携版。
+- **Windows：** [下载最新版本](https://github.com/MolecularDust/TubeCutter/releases/latest)
 - **macOS：** [下载最新版本](https://github.com/MolecularDust/TubeCutter/releases/latest)。
 
 ## 设置 YouTube 访问

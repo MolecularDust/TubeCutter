@@ -55,7 +55,7 @@ TubeCutterは、必要なYouTube動画の部分をぴったり保存できる最
 
 ## ダウンロード
 
-- **Windows：** [最新リリースをダウンロード](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1)。通常のインストールか、ポータブル版を選びます。
+- **Windows：** [最新リリースをダウンロード](https://github.com/MolecularDust/TubeCutter/releases/latest)
 - **macOS：** [最新リリースをダウンロード](https://github.com/MolecularDust/TubeCutter/releases/latest)。
 
 ## YouTubeアクセスの設定

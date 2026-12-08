@@ -55,7 +55,7 @@ TubeCutter là cách nhanh nhất để lưu đúng phần video YouTube bạn c
 
 ## Tải xuống
 
-- **Windows:** [Tải bản phát hành mới nhất](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). Chọn cài đặt thông thường hoặc bản di động.
+- **Windows:** [Tải bản phát hành mới nhất](https://github.com/MolecularDust/TubeCutter/releases/latest)
 - **macOS:** [Tải bản phát hành mới nhất](https://github.com/MolecularDust/TubeCutter/releases/latest).
 
 ## Thiết lập quyền truy cập YouTube

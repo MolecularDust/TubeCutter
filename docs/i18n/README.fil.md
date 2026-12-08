@@ -55,7 +55,7 @@ Ang TubeCutter ang pinakamabilis na paraan para i-save ang eksaktong bahagi ng Y
 
 ## I-download
 
-- **Windows:** [I-download ang pinakabagong release](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). Pumili ng regular na install o portable na kopya.
+- **Windows:** [I-download ang pinakabagong release](https://github.com/MolecularDust/TubeCutter/releases/latest)
 - **macOS:** [I-download ang pinakabagong release](https://github.com/MolecularDust/TubeCutter/releases/latest).
 
 ## I-set up ang access sa YouTube

@@ -55,7 +55,7 @@ TubeCutter అనేది YouTube వీడియోలో మీకు అవ�
 
 ## డౌన్‌లోడ్
 
-- **Windows:** [తాజా రిలీజ్‌ను డౌన్‌లోడ్ చేయండి](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). సాధారణ ఇన్‌స్టాల్ లేదా పోర్టబుల్ కాపీని ఎంచుకోండి.
+- **Windows:** [తాజా రిలీజ్‌ను డౌన్‌లోడ్ చేయండి](https://github.com/MolecularDust/TubeCutter/releases/latest)
 - **macOS:** [తాజా రిలీజ్‌ను డౌన్‌లోడ్ చేయండి](https://github.com/MolecularDust/TubeCutter/releases/latest).
 
 ## YouTube యాక్సెస్‌ను సెట్ చేయండి

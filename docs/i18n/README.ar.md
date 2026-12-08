@@ -55,7 +55,7 @@ TubeCutter هو أسرع طريقة لحفظ الجزء الذي تحتاجه ب
 
 ## التنزيل
 
-- **Windows:** [نزّل أحدث إصدار](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). اختر تثبيتًا عاديًا أو نسخة محمولة.
+- **Windows:** [نزّل أحدث إصدار](https://github.com/MolecularDust/TubeCutter/releases/latest)
 - **macOS:** [نزّل أحدث إصدار](https://github.com/MolecularDust/TubeCutter/releases/latest).
 
 ## إعداد الوصول إلى YouTube

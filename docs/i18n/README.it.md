@@ -55,7 +55,7 @@ TubeCutter è il modo più veloce per salvare esattamente la parte di un video Y
 
 ## Download
 
-- **Windows:** [Scarica l’ultima versione](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). Scegli un’installazione normale o una copia portatile.
+- **Windows:** [Scarica l’ultima versione](https://github.com/MolecularDust/TubeCutter/releases/latest)
 - **macOS:** [Scarica l’ultima versione](https://github.com/MolecularDust/TubeCutter/releases/latest).
 
 ## Configurare l’accesso a YouTube

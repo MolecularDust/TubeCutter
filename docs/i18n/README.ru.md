@@ -55,7 +55,7 @@ TubeCutter — самый быстрый способ сохранить име�
 
 ## Скачать
 
-- **Windows:** [Скачать последний релиз](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). Выберите обычную установку или портативную копию.
+- **Windows:** [Скачать последний релиз](https://github.com/MolecularDust/TubeCutter/releases/latest)
 - **macOS:** [Скачать последний релиз](https://github.com/MolecularDust/TubeCutter/releases/latest).
 
 ## Настройка доступа к YouTube

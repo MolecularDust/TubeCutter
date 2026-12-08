@@ -55,7 +55,7 @@ TubeCutter เป็นวิธีที่เร็วที่สุดใน
 
 ## ดาวน์โหลด
 
-- **Windows:** [ดาวน์โหลดรุ่นล่าสุด](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1) เลือกการติดตั้งแบบปกติหรือสำเนาแบบพกพา
+- **Windows:** [ดาวน์โหลดรุ่นล่าสุด](https://github.com/MolecularDust/TubeCutter/releases/latest)
 - **macOS:** [ดาวน์โหลดรุ่นล่าสุด](https://github.com/MolecularDust/TubeCutter/releases/latest)
 
 ## ตั้งค่าการเข้าถึง YouTube

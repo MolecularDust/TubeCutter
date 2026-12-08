@@ -55,7 +55,7 @@ TubeCutter is the fastest way to save exactly the part of a YouTube video you ne
 
 ## Download
 
-- **Windows:** [Download the latest release](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). Choose a regular install or a portable copy.
+- **Windows:** [Download the latest release](https://github.com/MolecularDust/TubeCutter/releases/latest)
 - **macOS:** [Download the latest release](https://github.com/MolecularDust/TubeCutter/releases/latest).
 
 ## Set up YouTube access
@@ -92,7 +92,7 @@ The app's interface is available in English and 19 other languages: Arabic, Beng
 
 ### Electron desktop
 
-TubeCutter now uses Electron with the existing Rust download engine. The macOS 0.2.0 installer uses Electron; the Windows downloads remain on 0.1.1. See [Electron build and session notes](docs/ELECTRON.md) for the architecture, checks, and platform limits.
+TubeCutter now uses Electron with the existing Rust download engine. The macOS, Windows x64, and Windows ARM64 0.2.0 installers use Electron. See [Electron build and session notes](docs/ELECTRON.md) for the architecture, checks, and platform limits.
 
 Use native Node 24, Rust, and Xcode Command Line Tools on macOS, or MSVC Build Tools on Windows. Project-local Rust under `.tools` is used when present.
 

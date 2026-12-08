@@ -55,7 +55,7 @@ TubeCutter ist der schnellste Weg, genau den Teil eines YouTube-Videos zu speich
 
 ## Herunterladen
 
-- **Windows:** [Neueste Version herunterladen](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1). Wählen Sie eine normale Installation oder eine portable Kopie.
+- **Windows:** [Neueste Version herunterladen](https://github.com/MolecularDust/TubeCutter/releases/latest)
 - **macOS:** [Neueste Version herunterladen](https://github.com/MolecularDust/TubeCutter/releases/latest).
 
 ## YouTube-Zugriff einrichten

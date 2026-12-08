@@ -68,4 +68,4 @@ The macOS build remains the release target with the complete signing and license
 
 ## Electron 0.2.0
 
-The macOS 0.2.0 installer uses Electron. Build it with `npm run package:installer`; its app and installer are staged separately from active preview builds. Electron source supports native Windows packaging, but Windows acceptance testing is pending. The published Windows 0.1.1 setups remain available in their existing release. Legacy packaging commands end in `:tauri`.
+The macOS 0.2.0 installer uses Electron. Build it with `npm run package:installer`; its app and installer are staged separately from active preview builds. Electron source supports native Windows packaging, but Windows acceptance testing is pending. Windows x64 and ARM64 0.2.0 installers are published in the 0.2.0 release; the earlier 0.1.1 setups remain in their own release. Legacy packaging commands end in `:tauri`.

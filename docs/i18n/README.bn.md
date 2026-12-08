@@ -55,7 +55,7 @@ TubeCutter হলো YouTube ভিডিওর ঠিক যে অংশটু
 
 ## ডাউনলোড
 
-- **Windows:** [সর্বশেষ রিলিজ ডাউনলোড করুন](https://github.com/MolecularDust/TubeCutter/releases/tag/v0.1.1)। সাধারণ ইনস্টল বা পোর্টেবল কপি বেছে নিন।
+- **Windows:** [সর্বশেষ রিলিজ ডাউনলোড করুন](https://github.com/MolecularDust/TubeCutter/releases/latest)
 - **macOS:** [সর্বশেষ রিলিজ ডাউনলোড করুন](https://github.com/MolecularDust/TubeCutter/releases/latest)।
 
 ## YouTube অ্যাক্সেস সেট করা
