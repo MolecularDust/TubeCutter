@@ -34,7 +34,7 @@ The network check downloads a five-second section of Blender's Big Buck Bunny in
 
 For Windows, first run `npm run install:tools:windows`; that prepares its architecture-specific manifest and sidecars. Do not copy macOS tools to Windows. Each build uses the native worker and tools, regardless of electron-builder architecture flags.
 
-Native x64 and ARM64 Windows builds are automated by `.github/workflows/windows.yml`. Each job verifies the packaged binary architecture and bundled media runtime, then runs the worker and Electron smoke checks before uploading its NSIS installer and checksums. See [automated Windows builds](CROSS_PLATFORM.md#automated-windows-builds) for triggers, downloads, and the remaining hands-on acceptance checks. CI builds do not automatically publish a release.
+Native x64 and ARM64 Windows builds are automated by `.github/workflows/windows.yml`. Each job verifies the packaged binary architecture and bundled media runtime, then runs the worker and Electron smoke checks before uploading its NSIS installer and checksums. See [automated Windows builds](CROSS_PLATFORM.md#automated-windows-builds) for triggers, downloads, and the remaining hands-on acceptance checks. Normal CI builds do not publish release assets. A main-branch manual run can upload verified Windows installers to an existing matching release by setting `release_tag`.
 
 ## Session and security
 
@@ -90,4 +90,4 @@ Playhead follow-up: first-seek pause handling, playback cancellation, and end-of
 
 ## Windows release installers
 
-The 0.2.0 release includes Windows x64 and ARM64 NSIS installers from [successful main-branch run 47924210748](https://github.com/MolecularDust/TubeCutter/actions/runs/47924210748), source commit `defde60fa2966c1f589f8a134aef5e2e4862c47e`. Per-architecture build manifests record their packaged binary hashes and exact commit. The original 0.2.0 tag and macOS installer are unchanged. Both Windows jobs passed architecture verification, media encoding/probing, 24 Rust tests, strict Clippy, frontend/Electron tests, packaged worker IPC, app startup, the synthetic account flow, and settings persistence. Hands-on Windows acceptance testing remains pending.
+The 0.2.0 release includes Windows x64 and ARM64 NSIS installers. Both architectures first passed validation in [main-branch run 47924210748](https://github.com/MolecularDust/TubeCutter/actions/runs/47924210748); the release installers are built and uploaded by a manual workflow run. Per-architecture build manifests record their packaged binary hashes and exact commit. The original 0.2.0 tag and macOS installer are unchanged. Both Windows jobs passed architecture verification, media encoding/probing, 24 Rust tests, strict Clippy, frontend/Electron tests, packaged worker IPC, app startup, the synthetic account flow, and settings persistence. Hands-on Windows acceptance testing remains pending.
