@@ -1,7 +1,14 @@
 #!/bin/sh
 # Opens TubeCutter for the person at the keyboard (this script runs as root).
+app=/Applications/TubeCutter.app
+identifier=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist" 2>/dev/null)
+version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist" 2>/dev/null)
+if [ "$identifier" != com.mike.tubecutter.electron ] || [ "$version" != '@VERSION@' ] || [ ! -x "$app/Contents/MacOS/TubeCutter" ]; then
+    echo "TubeCutter was not installed at the expected path and version. Refusing to open an older copy." >&2
+    exit 1
+fi
 uid=$(/usr/bin/stat -f%u /dev/console)
 if [ -n "$uid" ] && [ "$uid" -gt 0 ] 2>/dev/null; then
-    /bin/launchctl asuser "$uid" /usr/bin/open "/Applications/TubeCutter.app" >/dev/null 2>&1 &
+    /bin/launchctl asuser "$uid" /usr/bin/open "$app" >/dev/null 2>&1 &
 fi
 exit 0
