@@ -50,6 +50,8 @@ fn auth(c: &mut std::process::Command, s: &Settings) -> Result<(), String> {
 }
 fn base(s: &Settings) -> Result<std::process::Command, String> {
     let mut c = platform::command("yt-dlp")?;
+    // The Electron worker owns stdin for IPC. Media processes must see EOF.
+    c.stdin(Stdio::null());
     c.args([
         "--ignore-config",
         "--no-playlist",
@@ -81,6 +83,8 @@ fn safe_error(text: &str) -> String {
         "The bundled downloader cannot load Python under the current macOS signature. This package needs its sidecar signing configuration corrected; use the development build in the meantime.".into()
     } else if t.contains("certificate verify failed") {
         "The media server certificate could not be verified. Check the bundled certificate store and network trust settings. Certificate verification was not bypassed.".into()
+    } else if t.contains("confirm you") && t.contains("bot") {
+        "YouTube requires sign-in verification. Open Account & Settings, connect YouTube, then analyze again.".into()
     } else if t.contains("cookie") || t.contains("keychain") || t.contains("permission") {
         "Browser cookies are unavailable. Check the browser installation, macOS permissions, and cookie store; alternatively import a Netscape cookies file.".into()
     } else if t.contains("sign in") || t.contains("http error 403") || t.contains("private video") {

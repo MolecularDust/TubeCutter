@@ -1,19 +1,18 @@
 ; Setup wrapper offering a regular per-user install or a portable copy.
-; Built by scripts/package-windows-installer.mjs, which passes PAYLOAD, OUTFILE, ICON and VERSION.
+; Electron Builder supplies the native app archive. The legacy Tauri build supplies PAYLOAD.
 Unicode true
+; Use the original MUI artwork instead of Electron Builder's metro bitmap.
+!ifdef MUI_WELCOMEFINISHPAGE_BITMAP
+  !undef MUI_WELCOMEFINISHPAGE_BITMAP
+!endif
 !include "MUI2.nsh"
 !include "FileFunc.nsh"
 !include "LogicLib.nsh"
 !include "nsDialogs.nsh"
+!include "x64.nsh"
 
-!ifndef PAYLOAD
-  !error "Pass /DPAYLOAD=<folder> to makensis"
-!endif
-!ifndef OUTFILE
-  !error "Pass /DOUTFILE=<installer path> to makensis"
-!endif
 !ifndef ICON
-  !error "Pass /DICON=<icon.ico> to makensis"
+  !define ICON "${PROJECT_DIR}\src-tauri\icons\icon.ico"
 !endif
 !ifndef VERSION
   !define VERSION "0.1.1"
@@ -23,15 +22,21 @@ Unicode true
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APPNAME}"
 
 Name "${APPNAME} ${VERSION}"
-OutFile "${OUTFILE}"
+!ifdef OUTFILE
+  OutFile "${OUTFILE}"
+!endif
 Icon "${ICON}"
 UninstallIcon "${ICON}"
 InstallDir "$LOCALAPPDATA\Programs\${APPNAME}"
 RequestExecutionLevel user
-SetCompressor /SOLID lzma
+!ifdef PAYLOAD
+  SetCompressor /SOLID lzma
+!else
+  SetCompressor lzma
+!endif
 
-!define MUI_ICON "${ICON}"
-!define MUI_UNICON "${ICON}"
+!define /ifndef MUI_ICON "${ICON}"
+!define /ifndef MUI_UNICON "${ICON}"
 !define MUI_ABORTWARNING
 !define MUI_FINISHPAGE_RUN "$INSTDIR\tubecutter.exe"
 
@@ -123,20 +128,6 @@ LangString SETUP_PORTABLE_TEXT ${LANG_TURKISH} "Taşınabilir: programı seçti�
 LangString SETUP_PORTABLE_TEXT ${LANG_VIETNAMESE} "Bản portable: sao chép chương trình vào thư mục bạn chọn. Không thêm gì vào menu Start hay registry."
 LangString SETUP_PORTABLE_TEXT ${LANG_SIMPCHINESE} "便携版：将程序复制到您选择的文件夹。不会在“开始”菜单或注册表中添加任何内容。"
 
-Function .onInit
-  StrCpy $Mode "install"
-  ; Silent switch for scripted installs: /S /PORTABLE=1 [/D=<folder>]
-  ${GetParameters} $0
-  ClearErrors
-  ${GetOptions} $0 "/PORTABLE=" $1
-  ${IfNot} ${Errors}
-    StrCpy $Mode "portable"
-    ; Keep a /D= folder if one was given; otherwise use the portable default.
-    ${If} $INSTDIR == "$LOCALAPPDATA\Programs\${APPNAME}"
-      StrCpy $INSTDIR "$DOCUMENTS\${APPNAME} Portable"
-    ${EndIf}
-  ${EndIf}
-FunctionEnd
 
 Function ModePage
   nsDialogs::Create 1018
@@ -181,9 +172,49 @@ Function DirectoryPre
   ${EndIf}
 FunctionEnd
 
-Section "Install"
+Section "Install" InstallFiles
+  !ifndef PAYLOAD
+    ; A portable copy and a registered installation need separate directories.
+    ${If} $Mode == "portable"
+      ${If} ${FileExists} "$INSTDIR\uninstall.exe"
+      ${OrIf} ${FileExists} "$INSTDIR\Uninstall TubeCutter.exe"
+        Goto extractError
+      ${EndIf}
+    ${EndIf}
+    ${If} $Mode == "install"
+    ${AndIf} ${FileExists} "$INSTDIR\portable.marker"
+      Goto extractError
+    ${EndIf}
+  !endif
   SetOutPath "$INSTDIR"
-  File /r "${PAYLOAD}\*.*"
+  !ifdef PAYLOAD
+    File /r "${PAYLOAD}\*.*"
+  !else
+    InitPluginsDir
+    ClearErrors
+    SetCompress off
+    !ifdef APP_ARM64
+      ${IfNot} ${IsNativeARM64}
+        Goto extractError
+      ${EndIf}
+      File /oname=$PLUGINSDIR\app.7z "${APP_ARM64}"
+    !else ifdef APP_64
+      File /oname=$PLUGINSDIR\app.7z "${APP_64}"
+    !else
+      !error "Build the setup with a native Windows x64 or ARM64 app archive."
+    !endif
+    SetCompress auto
+    IfErrors extractError
+    Nsis7z::Extract "$PLUGINSDIR\app.7z"
+    IfErrors extractError
+    IfFileExists "$INSTDIR\resources\app.asar" 0 extractError
+    IfFileExists "$INSTDIR\tubecutter.exe" 0 extractError
+    ${If} $Mode == "portable"
+      FileOpen $0 "$INSTDIR\portable.marker" w
+      IfErrors extractError
+      FileClose $0
+    ${EndIf}
+  !endif
 
   ${If} $Mode == "install"
     WriteUninstaller "$INSTDIR\uninstall.exe"
@@ -196,7 +227,34 @@ Section "Install"
     WriteRegDWORD HKCU "${UNINSTALL_KEY}" "NoModify" 1
     WriteRegDWORD HKCU "${UNINSTALL_KEY}" "NoRepair" 1
   ${EndIf}
+  !ifndef PAYLOAD
+    Goto installDone
+
+    extractError:
+    MessageBox MB_OK|MB_ICONSTOP "Could not extract TubeCutter to:$\n$INSTDIR" /SD IDOK
+    SetErrorLevel 1
+    Abort
+    installDone:
+  !endif
 SectionEnd
+
+Function .onInit
+  !ifdef ESTIMATED_SIZE
+    SectionSetSize ${InstallFiles} ${ESTIMATED_SIZE}
+  !endif
+  StrCpy $Mode "install"
+  ; Silent switch for scripted installs: /S /PORTABLE=1 [/D=<folder>]
+  ${GetParameters} $0
+  ClearErrors
+  ${GetOptions} $0 "/PORTABLE=" $1
+  ${IfNot} ${Errors}
+    StrCpy $Mode "portable"
+    ; Keep a /D= folder if one was given; otherwise use the portable default.
+    ${If} $INSTDIR == "$LOCALAPPDATA\Programs\${APPNAME}"
+      StrCpy $INSTDIR "$DOCUMENTS\${APPNAME} Portable"
+    ${EndIf}
+  ${EndIf}
+FunctionEnd
 
 Section "Uninstall"
   Delete "$SMPROGRAMS\${APPNAME}.lnk"

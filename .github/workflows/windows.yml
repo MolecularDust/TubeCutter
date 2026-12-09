@@ -102,6 +102,13 @@ jobs:
       - name: Verify packaged architecture and media runtime
         run: node scripts/verify-windows-package.mjs dist-electron/${{ matrix.unpacked }} ${{ matrix.arch }}
 
+      - name: Extract and launch the installer in portable mode
+        timeout-minutes: 5
+        run: |
+          $setup = node scripts/release-names.mjs win32 ${{ matrix.arch }}
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node scripts/smoke-windows-portable.mjs "dist-electron/$setup"
+
       - name: Check packaged worker
         env:
           TUBECUTTER_TEST_WORKER: dist-electron/${{ matrix.unpacked }}/resources/worker/tubecutter-worker.exe

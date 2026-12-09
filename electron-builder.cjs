@@ -46,7 +46,14 @@ module.exports = {
     signIgnore: ["Contents/Resources/(media|worker)/"],
   },
   win: { target: ["nsis"], icon: "src-tauri/icons/icon.ico" },
-  nsis: { oneClick: false, allowToChangeInstallationDirectory: true, artifactName: "TubeCutter_${version}_Windows_${arch}_Setup.${ext}" },
+  nsis: {
+    oneClick: false,
+    artifactName: "TubeCutter_${version}_Windows_${arch}_Setup.${ext}",
+    script: "scripts/installer/TubeCutterSetup.nsi",
+    // The setup script declares its own MUI languages and translations.
+    multiLanguageInstaller: false,
+    packElevateHelper: false,
+  },
   linux: {
     target: ["AppImage"],
     icon: "src-tauri/icons/128x128.png",
