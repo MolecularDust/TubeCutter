@@ -10,9 +10,19 @@
     "ffmpeg": "5915431eb00756dfd11fb0fe15706f849785506d81fa82de834db9b514031ec1",
     "ffprobe": "94442dd0762cfb158db96471d2a43c138dcbe63db3bb669812c8b741ab053bc3",
     "deno": "f96d2c43c99c721b8c927faa6e6a6fe86949281ac53e258669c96f74817cefa4",
-    "TubeCutter_0.2.1_macOS_Apple-Silicon_Installer.dmg": "fe9c5fc8a37e92e95ed6f33bfb2577e09087b050bfe8ec40ec5e90c2278ed3b4"
+    "TubeCutter_0.2.1_macOS_Apple-Silicon_Installer.dmg": "5d61de0aa8010c6979f3e8217ccd48e54cf3d396439069b6619392a7c71c483d"
   },
-  "sourceCommit": "6efac914ddc3364c4200baad10fa5878f84e312c",
+  "sourceCommit": "cf4a5125ce183ae33a89b0a03273287ab913e6e1",
   "installerIconSha256": "f615a60edd2ecce68283de07883cabdfdf715e9306e7f650e319c6080e7bf7c2",
-  "finderVisualCheck": "Final DMG mounted and inspected in Finder: yellow package icon, separate blue Privacy & Security shortcut, readable instructions."
+  "finderVisualCheck": "Corrected final DMG mounted in Finder: yellow package icon and separate blue Privacy & Security shortcut confirmed.",
+  "installedUpgradeCheck": {
+    "previousVersion": "0.1.1",
+    "previousBundleId": "com.mike.videodownloader",
+    "installedVersion": "0.2.1",
+    "installedBundleId": "com.mike.tubecutter.electron",
+    "installedPath": "/Applications/TubeCutter.app",
+    "installedPayloadHashesMatch": true,
+    "reportedVideoFormats": 72,
+    "reportedVideoClipDurationSeconds": 5.038
+  }
 }
