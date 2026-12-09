@@ -33,6 +33,14 @@ case "$(/usr/bin/lipo -archs "$APP/Contents/MacOS/$EXECUTABLE")" in
   *) echo "Expected a native Apple silicon or Intel app payload" >&2; exit 1 ;;
 esac
 HERE=tools/installer
+# Release requirement: the .pkg must use the classic YELLOW package icon.
+# Do not use Installer.app's package.icns: recent macOS versions make it blue.
+BOX="$HERE/assets/classic-package.png"
+BOX_SHA256=f615a60edd2ecce68283de07883cabdfdf715e9306e7f650e319c6080e7bf7c2
+[ -f "$BOX" ] && [ "$(shasum -a 256 "$BOX" | awk '{print $1}')" = "$BOX_SHA256" ] || {
+    echo "The approved classic yellow installer icon is missing or changed. See AGENTS.md and tools/installer/assets/README.md." >&2
+    exit 1
+}
 OUT=src-tauri/target/release/bundle/installer
 VOLUME="Install TubeCutter"
 PKG="$VOLUME.pkg"
@@ -85,7 +93,6 @@ swiftc -O "$HERE/render_dmg_background.swift" -o "$WORK/render_bg"
 swiftc -O "$HERE/render_dmg_icons.swift" -o "$WORK/render_icons"
 swiftc -O "$HERE/create_settings_alias.swift" -o "$WORK/create_alias"
 ICON_SIZE=112
-BOX=/System/Library/CoreServices/Installer.app/Contents/Resources/package.icns
 JSON="$HERE/pkg/text/en.json"
 TILE="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["d_tile"])' "$JSON")"
 mkdir -p "$WORK/stage/.background"
