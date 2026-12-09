@@ -1,15 +1,18 @@
 {
   "engine": "electron",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "architecture": "arm64",
   "signing": "ad-hoc; Electron without hardened runtime; media workers hardened",
   "files": {
-    "electron": "b1d526ce5b8e7c6c8c5c992af99e8dbdad8d6fff6f46e1bb986101103d7ff3e4",
-    "worker": "16fe5176ce77e8b6e59e6b46c66d6fffb407a266bef9da04b0dfda32782a363c",
+    "electron": "b9c057343c34a419c950430590a77c0546addf1a53d26cc508f19e8ec2caa41a",
+    "worker": "823ee7807c586ef13acb8bbdb8c990f757e51c62512c18a339599318b3824834",
     "yt-dlp": "149b98d4d732f277b3e8172aaf8a3ab556595e172fe767a3d9ca18cf54b3a415",
     "ffmpeg": "5915431eb00756dfd11fb0fe15706f849785506d81fa82de834db9b514031ec1",
     "ffprobe": "94442dd0762cfb158db96471d2a43c138dcbe63db3bb669812c8b741ab053bc3",
     "deno": "f96d2c43c99c721b8c927faa6e6a6fe86949281ac53e258669c96f74817cefa4",
-    "TubeCutter_0.2.0_macOS_Apple-Silicon_Installer.dmg": "bd744b36751dca607c6e5faa60a9ae8e020f9f03f282612a65cee3988da18578"
-  }
+    "TubeCutter_0.2.1_macOS_Apple-Silicon_Installer.dmg": "fe9c5fc8a37e92e95ed6f33bfb2577e09087b050bfe8ec40ec5e90c2278ed3b4"
+  },
+  "sourceCommit": "6efac914ddc3364c4200baad10fa5878f84e312c",
+  "installerIconSha256": "f615a60edd2ecce68283de07883cabdfdf715e9306e7f650e319c6080e7bf7c2",
+  "finderVisualCheck": "Final DMG mounted and inspected in Finder: yellow package icon, separate blue Privacy & Security shortcut, readable instructions."
 }
