@@ -10,4 +10,17 @@ if [ "$status" -ne 1 ]; then
     echo "Could not check whether TubeCutter is running. Quit it before installing and try again." >&2
     exit 1
 fi
+# Only the known Tauri/Electron app may be replaced when the bundle ID changes.
+app=/Applications/TubeCutter.app
+if [ -L "$app" ]; then
+    echo "TubeCutter.app is a symbolic link. Move it aside before installing." >&2
+    exit 1
+fi
+if [ -e "$app" ]; then
+    identifier=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist" 2>/dev/null)
+    case "$identifier" in
+        com.mike.videodownloader|com.mike.tubecutter.electron) ;;
+        *) echo "A different or unrecognized app occupies /Applications/TubeCutter.app. Move it aside before installing." >&2; exit 1 ;;
+    esac
+fi
 exit 0

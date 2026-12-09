@@ -66,18 +66,13 @@ ditto "$APP" "$WORK/root/TubeCutter.app"
 # Not relocatable: otherwise Installer would update a copy of the app it finds somewhere else (a build folder, say)
 # instead of the one in /Applications.
 pkgbuild --analyze --root "$WORK/root" "$WORK/components.plist" >/dev/null
-python3 - "$WORK/components.plist" <<'PY'
-import plistlib, sys
-p = sys.argv[1]
-components = plistlib.load(open(p, "rb"))
-for c in components:
-    c["BundleIsRelocatable"] = False
-    c["BundleOverwriteAction"] = "upgrade"
-plistlib.dump(components, open(p, "wb"))
-PY
+python3 "$HERE/configure_components.py" "$WORK/components.plist"
+ditto "$HERE/pkg/scripts" "$WORK/scripts"
+sed "s/@VERSION@/$VERSION/g" "$HERE/pkg/scripts/postinstall" > "$WORK/scripts/postinstall"
+chmod +x "$WORK/scripts/postinstall"
 pkgbuild --root "$WORK/root" --component-plist "$WORK/components.plist" --install-location /Applications \
          --identifier local.mike.TubeCutter --version "$VERSION" --ownership recommended \
-         --scripts "$HERE/pkg/scripts" "$WORK/TubeCutter-component.pkg" >/dev/null
+         --scripts "$WORK/scripts" "$WORK/TubeCutter-component.pkg" >/dev/null
 mkdir "$WORK/resources"
 python3 "$HERE/pkg/make_pages.py" "$WORK/resources" "$MIN_MACOS" "$CPU_LABEL"
 sed -e "s/@VERSION@/$VERSION/" -e "s/@HOST_ARCH@/$HOST_ARCH/" -e "s/@MIN_MACOS@/$MIN_MACOS/" "$HERE/pkg/distribution.xml" > "$WORK/distribution.xml"
