@@ -105,3 +105,16 @@ test("paused seeking accepts the end state and ignores the wrong token", () => {
   assert.deepEqual(f.calls.at(-1), ["pause"]);
   assert.equal(f.messages.at(-1).value, 100);
 });
+
+test("paused seek recovers when the first load plays at the wrong timestamp", () => {
+  const f = fixture();
+  f.command("seek-paused", 40);
+  f.command("seek-paused", 40);
+  assert.deepEqual(f.calls, [["mute"], ["load", 40]]);
+  f.arrive(0, 1);
+  assert.deepEqual(f.calls.slice(-2), [["pause"], ["seek", 40]]);
+  f.arrive(40, 2);
+  assert.deepEqual(f.calls.at(-1), ["unmute"]);
+  f.poll();
+  assert.equal(f.messages.at(-1).value, 40);
+});

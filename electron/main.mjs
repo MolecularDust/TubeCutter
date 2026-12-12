@@ -150,7 +150,7 @@ async function start() {
         return r.canceled ? null : r.filePaths[0];
       }
       case "read_clipboard": {
-        const text = clipboard.readText().trim();
+        const text = (await clipboard.readText()).trim();
         if (!text)
           throw new Error(
             "The clipboard contains no text. Copy a video link first.",

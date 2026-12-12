@@ -21,7 +21,8 @@
         token = q.get("token");
       let player,
         pausedSeek = null,
-        restoreSound = false;
+        restoreSound = false,
+        seekDeadline = 0;
       function restoreSeekSound() {
         if (restoreSound) player.unMute();
         restoreSound = false;
@@ -31,13 +32,18 @@
       }
       function finishPausedSeek() {
         if (pausedSeek === null || !player?.getCurrentTime) return;
-        if (
+        const state = player.getPlayerState();
+        const reachedTarget =
           Math.abs(player.getCurrentTime() - pausedSeek) < 1 &&
-          [0, 1, 2, 5].includes(player.getPlayerState())
-        ) {
+          [0, 1, 2, 5].includes(state);
+        if (reachedTarget || Date.now() >= seekDeadline) {
           pausedSeek = null;
           player.pauseVideo();
           restoreSeekSound();
+        } else if (state === 1) {
+          // The first load can start at zero even if a timestamp was supplied.
+          player.pauseVideo();
+          player.seekTo(pausedSeek, true);
         }
       }
       function onYouTubeIframeAPIReady() {
@@ -64,10 +70,14 @@
         if (e.source !== parent || e.data?.token !== token || !player) return;
         const { action, value } = e.data;
         if (action === "seek-paused") {
+          if (pausedSeek === value) return;
+          const pending = pausedSeek !== null;
           pausedSeek = value;
+          seekDeadline = Date.now() + 4000;
           const state = player.getPlayerState();
           if ([-1, 5].includes(state)) {
-            // Load the first requested frame silently, then pause before restoring sound.
+            // Let the pending load finish before issuing another load.
+            if (pending) return;
             restoreSound = restoreSound || !player.isMuted();
             player.mute();
             player.loadVideoById({ videoId: q.get("id"), startSeconds: value });
